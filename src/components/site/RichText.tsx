@@ -8,18 +8,15 @@
  * a lede + comfortable measure + rhythm.
  */
 
-const SENTENCE_RE = /[^.!?]+[.!?]+["”']?/g;
-
 /** Split text into sentences (keeps trailing punctuation). */
 export function splitSentences(text: string): string[] {
-  const trimmed = text.trim();
+  const trimmed = text.replace(/\s+/g, " ").trim();
   if (!trimmed) return [];
-  const matches = trimmed.match(SENTENCE_RE);
-  if (!matches || matches.length === 0) return [trimmed];
-  // Catch any trailing fragment without terminal punctuation.
-  const consumed = matches.join("").length;
-  const rest = trimmed.slice(consumed).trim();
-  return rest ? [...matches.map((s) => s.trim()), rest] : matches.map((s) => s.trim());
+  // Split after a terminal . ! ? only when followed by whitespace and a
+  // capital letter, digit, quote or paren — so decimals (0.5mm, 98.1%),
+  // abbreviations and version numbers are never broken apart.
+  const parts = trimmed.split(/(?<=[.!?]["”']?)\s+(?=[A-Z0-9“"'(\\[])/);
+  return parts.map((s) => s.trim()).filter(Boolean);
 }
 
 function wordCount(s: string): number {
