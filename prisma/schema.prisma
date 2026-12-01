@@ -1,0 +1,281 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum QuoteStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  WON
+  LOST
+  SPAM
+}
+
+enum ContactStatus {
+  NEW
+  REPLIED
+  ARCHIVED
+  SPAM
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// Auth.js models
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          Role      @default(EDITOR)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  accounts      Account[]
+  sessions      Session[]
+  posts         BlogPost[] @relation("PostAuthor")
+  auditLogs     AuditLog[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Business models
+model Service {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  title       String
+  summary     String            @db.Text
+  body        String            @db.Text
+  icon        String?
+  heroImage   String?
+  sortOrder   Int               @default(0)
+  isPublished Boolean           @default(true)
+  seoTitle    String?
+  seoDesc     String?           @db.Text
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  industries  ServiceIndustry[]
+  projects    Project[]
+  quotes      Quote[]
+}
+
+model Industry {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  name        String
+  description String?           @db.Text
+  image       String?
+  sortOrder   Int               @default(0)
+  isPublished Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  services    ServiceIndustry[]
+}
+
+model ServiceIndustry {
+  serviceId  String
+  industryId String
+  service    Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  industry   Industry @relation(fields: [industryId], references: [id], onDelete: Cascade)
+
+  @@id([serviceId, industryId])
+}
+
+model PpeCategory {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  name        String
+  label       String?
+  description String?      @db.Text
+  sortOrder   Int          @default(0)
+  isPublished Boolean      @default(true)
+  products    PpeProduct[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model PpeProduct {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  categoryId  String
+  category    PpeCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  description String      @db.Text
+  image       String?
+  badge       String?
+  specs       Json?
+  sortOrder   Int         @default(0)
+  isPublished Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([categoryId])
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String   @db.Text
+  body        String?  @db.Text
+  serviceId   String?
+  service     Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  image       String?
+  gallery     Json?
+  location    String?
+  completedAt DateTime?
+  isFeatured  Boolean  @default(false)
+  isPublished Boolean  @default(true)
+  seoTitle    String?
+  seoDesc     String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  excerpt     String        @db.Text
+  body        String        @db.Text
+  coverImage  String?
+  status      PostStatus    @default(DRAFT)
+  publishedAt DateTime?
+  authorId    String?
+  author      User?         @relation("PostAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  seoTitle    String?
+  seoDesc     String?       @db.Text
+  viewCount   Int           @default(0)
+  tags        BlogPostTag[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model BlogTag {
+  id    String        @id @default(cuid())
+  slug  String        @unique
+  name  String
+  posts BlogPostTag[]
+}
+
+model BlogPostTag {
+  postId String
+  tagId  String
+  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    BlogTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
+
+model Quote {
+  id         String      @id @default(cuid())
+  name       String
+  company    String?
+  email      String
+  phone      String?
+  serviceId  String?
+  service    Service?    @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  serviceRaw String?
+  message    String      @db.Text
+  status     QuoteStatus @default(NEW)
+  source     String?
+  ip         String?
+  userAgent  String?     @db.Text
+  honeypot   String?
+  formTimeMs Int?
+  emailSent  Boolean     @default(false)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String        @db.Text
+  status    ContactStatus @default(NEW)
+  source    String?
+  ip        String?
+  userAgent String?       @db.Text
+  honeypot  String?
+  formTimeMs Int?
+  emailSent Boolean       @default(false)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  meta      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
+
+model Setting {
+  key       String   @id
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}

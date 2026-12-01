@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 224 40% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 40% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 40% 10%;
+  --primary: 224 40% 10%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 20% 96%;
+  --secondary-foreground: 224 40% 10%;
+  --muted: 220 20% 96%;
+  --muted-foreground: 220 10% 50%;
+  --accent: 220 20% 96%;
+  --accent-foreground: 224 40% 10%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 15% 90%;
+  --input: 220 15% 90%;
+  --ring: 224 40% 10%;
+  --radius: 0.5rem;
+  --brand: 148 85% 32%;
+  --brand-foreground: 0 0% 100%;
+  --brand-light: 148 60% 45%;
+  --steel: 220 14% 22%;
+  --steel-light: 220 14% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+  .font-heading {
+    font-family: var(--font-bebas), sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto max-w-7xl px-4;
+  }
+  .skip-link {
+    @apply absolute left-4 top-4 -translate-y-20 bg-brand px-4 py-2 text-white focus:translate-y-0 focus:outline-none focus:ring-2 z-[100];
+  }
+  .field-error {
+    @apply border-red-500 ring-2 ring-red-200;
+  }
+  .field-error-message {
+    @apply mt-1 block text-xs font-medium text-red-600;
+  }
+  .toast-region {
+    @apply fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none;
+  }
+  .toast {
+    @apply pointer-events-auto rounded-xl px-5 py-3 text-sm font-medium shadow-xl backdrop-blur-md border;
+  }
+  .toast--success {
+    @apply bg-green-600 text-white border-green-700;
+  }
+  .toast--error {
+    @apply bg-red-600 text-white border-red-700;
+  }
+  .btn-loading {
+    @apply opacity-70 pointer-events-none;
+  }
+}

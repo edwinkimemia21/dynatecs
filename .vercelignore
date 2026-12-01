@@ -1,0 +1,11 @@
+# Never deploy secrets or server-only files as static assets
+.env
+.env.*
+node_modules/
+.git/
+verification/
+
+# Docs & dev files
+implementation.md
+README.md
+.gitignore
