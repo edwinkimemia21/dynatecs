@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getIndustries, getIndustryBySlug, getProjects } from "@/lib/data";
 import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
 import { FAQ } from "@/components/site/FAQ";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -145,66 +146,66 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <div className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/industries" className="hover:text-brand">Industries</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel">{industry.name}</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }, { label: industry.name }]} />
 
-      <section className="py-12 bg-white">
+      <section className="section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">Industry Focus • {industry.name}</p>
-              <h1 className="font-heading text-4xl lg:text-5xl text-steel leading-tight mb-4">{pillar.h1 || `${industry.name} — Engineering That Keeps You Running`}</h1>
-              <p className="text-lg text-slate-600 mb-6">{pillar.sub || `${industry.description} — mechanical, electrical, maintenance, safety and PPE, tailored for ${industry.name.toLowerCase()} regulations and shifts.`}</p>
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 mb-6">
+              <p className="eyebrow">Industry focus • {industry.name}</p>
+              <h1 className="font-heading text-4xl leading-tight text-steel lg:text-5xl">{pillar.h1 || `${industry.name} — engineering that keeps you running`}</h1>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">{pillar.sub || `${industry.description} — mechanical, electrical, maintenance, safety and PPE, tailored for ${industry.name.toLowerCase()} regulations and shifts.`}</p>
+              <div className="mb-6 mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4">
                 <p className="text-sm font-semibold text-amber-900">Top pains we solve for {industry.name}:</p>
                 <ul className="mt-2 space-y-1 text-sm text-amber-800">
                   {pillar.pains.map((p: string) => <li key={p}>• {p}</li>)}
                 </ul>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href="/quote" className="bg-brand text-white px-8 py-3 rounded-xl font-semibold hover:brightness-110">Get {industry.name} Assessment</Link>
-                <Link href={`/projects/${pillar.caseStudy}`} className="border border-slate-300 px-8 py-3 rounded-xl font-semibold hover:border-brand">See Case Study</Link>
+                <Link href="/quote" className="rounded-xl bg-brand px-7 py-3 font-semibold text-white shadow-md shadow-brand/20 transition hover:brightness-110">Get {industry.name} assessment</Link>
+                <Link href={`/projects/${pillar.caseStudy}`} className="rounded-xl border border-slate-300 px-7 py-3 font-semibold transition hover:border-brand hover:text-brand">See case study</Link>
               </div>
+              <p className="mt-3 text-xs text-slate-500">Or call an engineer: <a href="tel:+254143293534" className="font-semibold text-brand hover:underline">+254 143 293 534</a> • Avg. reply 4.2h</p>
             </div>
-            <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-2xl bg-slate-100">
+            <div className="relative h-[320px] overflow-hidden rounded-2xl bg-slate-100 shadow-2xl sm:h-[420px]">
               <Image src={pillar.hero} alt={industry.name} fill className="object-cover" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 bg-slate-50">
+      <section className="section bg-slate-50">
         <div className="container">
-          <h2 className="font-heading text-2xl text-steel mb-6">Services Tailored for {industry.name}</h2>
+          <div className="section-head flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="eyebrow">Scoped for your sector</p>
+              <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Services tailored for {industry.name}.</h2>
+            </div>
+            <p className="max-w-md text-sm text-slate-500">One audit, one fixed price, one handover file for every trade.</p>
+          </div>
           <div className="grid gap-4 md:grid-cols-2">
             {pillar.services.map((s: string) => (
-              <div key={s} className="rounded-2xl border bg-white p-5">
+              <div key={s} className="rounded-2xl border border-slate-200 bg-white p-5 lg:p-6">
                 <p className="font-semibold text-steel">{s.split(":")[0]}</p>
-                <p className="text-sm text-slate-600">{s.split(":")[1] || s}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{s.split(":")[1] || s}</p>
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {pillar.regs.map((r: string) => <span key={r} className="rounded-full bg-white border px-3 py-1 text-xs font-semibold text-steel">{r}</span>)}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {pillar.regs.map((r: string) => <span key={r} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-steel">{r}</span>)}
           </div>
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="py-12 bg-white">
-          <div className="container max-w-4xl mx-auto">
-            <h3 className="font-heading text-2xl text-steel mb-4">Featured Case Study for {industry.name}</h3>
+        <section className="section bg-white">
+          <div className="container max-w-4xl">
+            <div className="section-head">
+              <p className="eyebrow">Proof in your sector</p>
+              <h3 className="font-heading text-2xl text-steel">Featured case study for {industry.name}.</h3>
+            </div>
             {related.map((p: any) => (
-              <div key={p.slug} className="rounded-3xl border bg-slate-50 p-6 flex gap-6">
+              <div key={p.slug} className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:flex-row lg:p-6">
                 <div className="relative h-32 w-32 overflow-hidden rounded-2xl shrink-0 bg-white">
                   <Image src={p.image} alt={p.title} fill className="object-cover" />
                 </div>
@@ -219,20 +220,27 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
         </section>
       )}
 
-      <section className="py-12 bg-slate-900 text-white">
-        <div className="container text-center">
-          <h3 className="font-heading text-2xl mb-3">PPE Bundle for {industry.name}</h3>
-          <p className="text-slate-300 mb-4">Pre-kitted for {industry.name.toLowerCase()} — KEBS certs, training, 7-day swap. From KES 8,200/kit (50+).</p>
-          <Link href={`/ppe-products#bundle`} className="bg-white text-slate-900 px-8 py-3 rounded-xl font-semibold">Build {industry.name} Bundle</Link>
+      <section className="section-tight bg-slate-900 text-white">
+        <div className="container flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">PPE bundle for {industry.name}</p>
+            <h3 className="mt-2 font-heading text-2xl leading-tight">Pre-kitted for {industry.name.toLowerCase()} — KEBS certs, training, 7-day swap.</h3>
+            <p className="mt-2 text-sm text-slate-300">From KES 8,200/kit (50+). Fit-tested in 3 sizes on site.</p>
+          </div>
+          <Link href={`/ppe-products#bundle`} className="rounded-xl bg-white px-7 py-3 font-semibold text-slate-900 transition hover:bg-slate-100">Build {industry.name} bundle</Link>
         </div>
       </section>
 
       <FAQ title={`${industry.name} — FAQ`} items={pillar.faqs} />
 
-      <section className="py-12 bg-brand text-white">
+      <section className="section-tight bg-brand text-white">
         <div className="container text-center">
-          <h2 className="font-heading text-3xl mb-4">Need {industry.name} Experts?</h2>
-          <Link href="/quote" className="bg-white text-brand px-8 py-4 rounded-xl font-semibold">Get Fixed-Price Quote in 24h</Link>
+          <h2 className="font-heading text-3xl leading-tight sm:text-4xl">Need {industry.name} experts?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/90">1-day audit → 24h fixed price → 72h mobilization. Free audit in Nairobi metro for contracts over 3 months.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Get fixed-price quote in 24h</Link>
+            <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>
+          </div>
         </div>
       </section>
     </>

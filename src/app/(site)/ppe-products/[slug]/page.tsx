@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
 import { PpeProductDetail } from "@/components/site/PpeProductDetail";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -57,16 +58,7 @@ export default async function PpeProductPage({ params }: { params: Promise<{ slu
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <div className="bg-slate-50 border-b">
-        <div className="container py-3">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link><span className="mx-2">/</span>
-            <Link href="/ppe-products" className="hover:text-brand">PPE Shop</Link><span className="mx-2">/</span>
-            <Link href={`/ppe-products#${product.category.slug}`} className="hover:text-brand">{product.category.name}</Link><span className="mx-2">/</span>
-            <span className="font-medium text-steel truncate">{product.name}</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "PPE Shop", href: "/ppe-products" }, { label: product.category.name, href: `/ppe-products#${product.category.slug}` }, { label: product.name }]} />
       <PpeProductDetail product={JSON.parse(JSON.stringify(product))} related={JSON.parse(JSON.stringify(related))} />
     </>
   );

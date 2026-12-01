@@ -34,9 +34,18 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+  ::selection {
+    background: hsl(var(--brand) / 0.18);
   }
   .font-heading {
     font-family: var(--font-bebas), sans-serif;
@@ -46,7 +55,22 @@
 
 @layer components {
   .container {
-    @apply mx-auto max-w-7xl px-4;
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-14 sm:py-16 lg:py-20;
+  }
+  .section-tight {
+    @apply py-10 sm:py-12 lg:py-14;
+  }
+  .section-head {
+    @apply mb-10 lg:mb-12;
+  }
+  .eyebrow {
+    @apply mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
   }
   .skip-link {
     @apply absolute left-4 top-4 -translate-y-20 bg-brand px-4 py-2 text-white focus:translate-y-0 focus:outline-none focus:ring-2 z-[100];

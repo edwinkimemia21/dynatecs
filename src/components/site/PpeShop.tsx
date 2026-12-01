@@ -218,7 +218,7 @@ export function PpeShop({ categories }: { categories: (Category & { products: an
         </div>
       </div>
 
-      <div className="container py-6">
+      <div className="container py-8 lg:py-10">
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[300px_1fr]">
           {/* Sidebar - Desktop */}
           <aside className="hidden lg:block">
@@ -345,7 +345,7 @@ export function PpeShop({ categories }: { categories: (Category & { products: an
                 <button onClick={() => { setSearch(""); setSelectedCats([]); setPriceMin(""); setPriceMax(""); setShowInStockOnly(false); router.push("/ppe-products"); }} className="mt-4 rounded-xl bg-slate-900 px-5 py-2 text-sm font-semibold text-white">Clear filters</button>
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((p) => {
                   const price = getPrice(p.slug);
                   const isWishlisted = wishlist.has(p.slug);

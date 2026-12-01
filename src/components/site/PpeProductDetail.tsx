@@ -67,8 +67,8 @@ export function PpeProductDetail({ product, related }: { product: Product; relat
 
   return (
     <div className="bg-white">
-      <div className="container py-10">
-        <div className="grid gap-10 lg:grid-cols-2">
+      <div className="container py-10 lg:py-14">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-4">
             <div className="relative aspect-square overflow-hidden rounded-2xl border bg-slate-50">
               <Image src={product.image || "/assets/images/meta.jpg"} alt={product.name} fill className="object-cover" priority />
@@ -151,7 +151,7 @@ export function PpeProductDetail({ product, related }: { product: Product; relat
       </div>
 
       {related.length > 0 && (
-        <section className="border-t bg-slate-50 py-10">
+        <section className="section-tight border-t border-slate-200 bg-slate-50">
           <div className="container">
             <div className="flex items-center justify-between">
               <h2 className="font-heading text-2xl text-steel">Related products</h2>

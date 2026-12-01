@@ -4,9 +4,9 @@ import Image from "next/image";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-slate-900 pt-16 pb-8 text-white lg:pt-20">
+    <footer className="bg-slate-900 text-white">
       <div className="container">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+        <div className="grid gap-10 pt-14 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 lg:pt-16 lg:pb-14">
           <div className="sm:col-span-2 lg:col-span-1">
             <Image src="/assets/images/logo.png" alt="Dynatec Industrial Solutions" width={160} height={40} className="mb-5 h-10 w-auto brightness-0 invert" />
             <p className="mb-5 max-w-xs text-sm leading-relaxed text-slate-400">
@@ -72,8 +72,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-slate-800 pt-8 text-center">
+        <div className="border-t border-slate-800 py-7 pb-24 text-center lg:pb-7">
           <p className="text-sm text-slate-500">© {year} Dynatec Industrial Solutions Ltd. All rights reserved.</p>
+          <p className="mt-1 text-xs text-slate-600">NCA Category 3 • EBK Licensed • KEBS Certified • OSHA 2007 Compliant • Spur Mall, Ruiru</p>
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { toast } from "sonner";
 import { ShoppingCart, Trash2, Plus, Minus, Heart, Phone, ShieldCheck, Truck, RefreshCw, ArrowLeft, Package, X } from "lucide-react";
 import { useCart } from "./CartContext";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { getPrice, formatKES } from "@/lib/ppePricing";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -99,11 +100,10 @@ export function CartPageClient({ categories }: { categories: Category[] }) {
 
   if (cartDetails.length === 0) {
     return (
-      <div className="container py-12">
-        <nav className="flex text-sm text-slate-500">
-          <Link href="/" className="hover:text-brand">Home</Link><span className="mx-2">/</span><Link href="/ppe-products" className="hover:text-brand">Shop</Link><span className="mx-2">/</span><span className="font-medium text-steel">Cart</span>
-        </nav>
-        <div className="mx-auto mt-10 max-w-2xl rounded-2xl border bg-white p-10 text-center">
+      <>
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop", href: "/ppe-products" }, { label: "Cart" }]} />
+        <div className="container py-16 lg:py-20">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-10">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100"><ShoppingCart className="h-8 w-8 text-slate-400" /></div>
           <h1 className="mt-4 font-heading text-2xl text-steel">Your cart is empty</h1>
           <p className="mt-2 text-sm text-slate-500">Browse our PPE shop — helmets, gloves, boots, respirators and hi-vis. Add to cart and checkout on WhatsApp in 30 seconds. No account needed.</p>
@@ -117,21 +117,38 @@ export function CartPageClient({ categories }: { categories: Category[] }) {
             <div className="rounded-xl border bg-slate-50 p-3"><RefreshCw className="mx-auto h-5 w-5 text-brand" /><p className="mt-1 font-semibold text-steel">7-day swap</p><p className="text-slate-500">Wrong size?</p></div>
           </div>
         </div>
-      </div>
+
+        {allProducts.length > 0 && (
+          <div className="mx-auto mt-10 max-w-4xl">
+            <h2 className="font-heading text-2xl text-steel">Popular right now</h2>
+            <p className="mt-1 text-sm text-slate-500">KEBS-certified staples, dispatched from Ruiru in 24h.</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {allProducts.slice(0, 4).map((p) => (
+                <Link key={p.slug} href={`/ppe-products/${p.slug}`} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+                  <div className="relative h-32 overflow-hidden bg-slate-100">
+                    <Image src={p.image || "/assets/images/meta.jpg"} alt={p.name} fill className="object-cover transition duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-brand">{p.category}</p>
+                    <p className="mt-1 line-clamp-2 text-sm font-semibold leading-tight text-steel group-hover:text-brand">{p.name}</p>
+                    <p className="mt-1 text-sm font-bold text-steel">{formatKES(getPrice(p.slug))}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+        </div>
+      </>
     );
   }
 
   return (
+    <>
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop", href: "/ppe-products" }, { label: `Cart • ${cartCount} items` }]} />
     <div className="bg-slate-50">
-      <div className="bg-white border-b">
-        <div className="container py-4">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link><span className="mx-2">/</span><Link href="/ppe-products" className="hover:text-brand">Shop</Link><span className="mx-2">/</span><span className="font-medium text-steel">Cart • {cartCount} items</span>
-          </nav>
-        </div>
-      </div>
 
-      <div className="container py-8">
+      <div className="container py-8 lg:py-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-heading text-3xl text-steel">Shopping cart</h1>
           <div className="flex gap-2">
@@ -258,5 +275,6 @@ export function CartPageClient({ categories }: { categories: Category[] }) {
         </div>
       </div>
     </div>
+    </>
   );
 }

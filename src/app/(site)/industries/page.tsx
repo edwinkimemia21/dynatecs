@@ -3,6 +3,7 @@ import Link from "next/link";
 import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
 import { getIndustries } from "@/lib/data";
 import { QuoteForm } from "@/components/forms/QuoteForm";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -34,22 +35,14 @@ export default async function IndustriesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
-      <div className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel">Industries</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Industries" }]} />
 
-      <section className="py-12 lg:py-16 bg-white">
+      <section className="section bg-white">
         <div className="container">
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">8 Industry Playbooks • 200+ Installs • Ruiru → National</p>
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-steel leading-tight">Tailored Engineering for Every Industry — Measured in Downtime, Not Brochures</h1>
-            <p className="mt-6 text-slate-600 text-lg leading-relaxed">One engineering partner with 8 checklists, spares, and docs for your regs: <strong>OSHA 2007, NCA 3, EBK, KEBS, EPRA, MSD, PPRA</strong>. Manufacturing -72% downtime • Construction theft -90% • Mining 98.1% • Energy penalties 0.</p>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">8 industry playbooks • 200+ installs • Ruiru → national</p>
+            <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl lg:text-6xl">Tailored engineering for every industry — measured in downtime, not brochures.</h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">One engineering partner with 8 checklists, spares and docs for your regulations: <strong>OSHA 2007, NCA 3, EBK, KEBS, EPRA, MSD, PPRA</strong>. Manufacturing -72% downtime • Construction theft -90% • Mining 98.1% • Energy penalties 0.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs">
               <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Thika -72% (manufacturing)</span>
               <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Athi 0 penalties (energy)</span>
@@ -60,13 +53,20 @@ export default async function IndustriesPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-slate-50">
+      <section className="section bg-slate-50">
         <div className="container">
-          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="section-head flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="eyebrow">Find your sector playbook</p>
+              <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Choose your industry. See the proof.</h2>
+            </div>
+            <p className="text-sm text-slate-500">Checklists, spares and compliance docs per sector.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {industries.map((ind: any) => {
               const detail = industryDetails[ind.slug] || { img: ind.image || "/assets/images/fact.jpg", desc: ind.description, metric: "NCA 3 • EBK", regs: "OSHA • KEBS", pains: ["Delays", "Breakdowns"], services: ["Mechanical", "Electrical"], caseSlug: "manufacturing-plant-upgrade" };
               return (
-                <Link key={ind.slug} href={`/industries/${ind.slug}`} className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-lg hover:border-brand/20 transition flex flex-col">
+                <Link key={ind.slug} href={`/industries/${ind.slug}`} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand/20 hover:shadow-lg lg:p-5">
                   <div className="mb-3 relative h-44 w-full overflow-hidden rounded-2xl">
                     <Image src={detail.img} alt={ind.name} fill className="object-cover group-hover:scale-105 transition duration-500" />
                     <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand shadow">{detail.metric}</span>
@@ -84,7 +84,7 @@ export default async function IndustriesPage() {
                       <span key={s} className="rounded-full bg-slate-50 border px-2.5 py-1 text-xs font-medium text-slate-600">{s}</span>
                     ))}
                   </div>
-                  <span className="mt-4 inline-flex text-sm font-semibold text-brand">Explore {ind.name} playbook → <span className="ml-1 text-xs font-normal text-slate-400">({detail.caseSlug})</span></span>
+                  <span className="mt-4 inline-flex text-sm font-semibold text-brand">Explore the {ind.name} playbook →</span>
                 </Link>
               );
             })}
@@ -93,27 +93,30 @@ export default async function IndustriesPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
-        <div className="container max-w-5xl mx-auto">
-          <h2 className="font-heading text-3xl text-steel mb-6 text-center">Built for the Realities of Kenyan Industry</h2>
-          <div className="grid gap-6 lg:grid-cols-3 mb-8">
-            <div className="rounded-2xl border bg-slate-50 p-6 text-center">
+      <section className="section bg-white">
+        <div className="container">
+          <div className="section-head mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Built for Kenyan industry</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">The realities we plan for — before we mobilize.</h2>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
               <p className="font-heading text-2xl text-brand">8</p>
               <p className="text-sm font-semibold text-steel">Industry Playbooks</p>
               <p className="text-xs text-slate-500">Checklist + spares + docs per sector. Not learn-on-your-time.</p>
             </div>
-            <div className="rounded-2xl border bg-slate-50 p-6 text-center">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
               <p className="font-heading text-2xl text-brand">24–72h</p>
               <p className="text-sm font-semibold text-steel">Mobilization</p>
               <p className="text-xs text-slate-500">Ruiru warehouse + 3 mobile teams. Nairobi 24h, Kwale 72h.</p>
             </div>
-            <div className="rounded-2xl border bg-slate-50 p-6 text-center">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
               <p className="font-heading text-2xl text-brand">95%</p>
               <p className="text-sm font-semibold text-steel">First-Time Pass</p>
               <p className="text-xs text-slate-500">NCA/KEBS/OSHA — stamped, NDT, thermography, O&M.</p>
             </div>
           </div>
-          <div className="prose prose-slate max-w-none text-sm leading-relaxed text-slate-600">
+          <div className="mt-8 max-w-5xl text-sm leading-relaxed text-slate-600">
             <p>
               Every industry has a different definition of downtime. For <Link href="/industries/manufacturing" className="text-brand font-semibold hover:underline">manufacturing</Link>, it’s a jammed conveyor at 2am. For <Link href="/industries/construction" className="text-brand font-semibold hover:underline">construction</Link>, it’s a tripped site panel. For <Link href="/industries/mining" className="text-brand font-semibold hover:underline">mining</Link>, it’s a 340t excavator that won’t start. Dynatec’s 8 industry playbooks mean we don’t learn on your time — we arrive with checklists, spares, and docs for your sector’s regs: <strong>OSHA 2007, WIBA, NCA, EBK, KEBS, EPRA, MSD</strong>. From <Link href="/service/mechanical-engineering" className="text-brand font-semibold hover:underline">mechanical</Link> and <Link href="/service/electrical-engineering" className="text-brand font-semibold hover:underline">electrical</Link> to <Link href="/service/safety-solutions" className="text-brand font-semibold hover:underline">PPE</Link> and <Link href="/projects" className="text-brand font-semibold hover:underline">projects</Link>, we tailor scope, spares, and schedule to your shift pattern — not ours.
             </p>
@@ -129,17 +132,18 @@ export default async function IndustriesPage() {
         </div>
       </section>
 
-      <section id="quote-form" className="py-20 bg-white border-t border-slate-100">
+      <section id="quote-form" className="section bg-slate-50">
         <div className="container">
-          <div className="grid lg:grid-cols-5 gap-12">
+          <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             <div className="lg:col-span-2">
-              <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">Request a Quote • 4.2h Reply</p>
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl text-steel leading-tight mb-6">Start your project — get a 24h fixed price.</h2>
-              <p className="text-slate-600 leading-relaxed">Tell us your industry, shift pattern, and top 2 pains. We reply with audit date, spares list, and priced plan.</p>
-              <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-full border bg-slate-50 px-3 py-1">Free audit Nairobi metro</span>
-                <span className="rounded-full border bg-slate-50 px-3 py-1">47 lines at 98.2% today</span>
-              </div>
+              <p className="eyebrow">Request a quote • 4.2h reply</p>
+              <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl lg:text-5xl">Start your project — get a 24h fixed price.</h2>
+              <p className="mt-4 leading-relaxed text-slate-600">Tell us your industry, shift pattern and top two pains. We reply with an audit date, spares list and priced plan.</p>
+              <ul className="mt-6 space-y-3 text-sm text-slate-600">
+                {["Free audit in Nairobi metro", "47 lines at 98.2% today", "8 sector playbooks ready", "KEBS docs and 2-year warranty"].map((item) => (
+                  <li key={item} className="flex gap-2"><span className="mt-0.5 font-bold text-brand">✓</span><span>{item}</span></li>
+                ))}
+              </ul>
             </div>
             <div className="lg:col-span-3">
               <QuoteForm />

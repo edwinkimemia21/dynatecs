@@ -6,7 +6,7 @@ import { Phone, Mail, MapPin, Clock } from "lucide-react";
 const topLinks = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/quote", label: "Track Order" },
+  { href: "/ppe-products", label: "PPE Shop" },
 ];
 
 export function TopBar() {
@@ -33,6 +33,7 @@ export function TopBar() {
 
         {/* Right: utility nav + hours */}
         <div className="flex items-center gap-5">
+          <span className="text-[11px] font-medium text-slate-400 md:hidden">24/7 breakdown support</span>
           <span className="hidden items-center gap-1.5 text-slate-400 md:inline-flex">
             <Clock className="h-3.5 w-3.5" />
             Mon–Sat 8:00–18:00 EAT

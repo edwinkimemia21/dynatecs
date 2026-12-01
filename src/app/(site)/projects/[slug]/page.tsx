@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getProjectBySlug, getProjects } from "@/lib/data";
 import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -155,79 +156,84 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <div className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/projects" className="hover:text-brand">Projects</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel truncate">{project.title}</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: project.title }]} />
 
-      <section className="py-12 bg-white">
+      <section className="section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">{project.service?.title || "Project"} • {project.location}</p>
-              <h1 className="font-heading text-4xl lg:text-5xl text-steel leading-tight mb-4">{project.title}</h1>
-              <p className="text-lg text-slate-600 mb-6">{project.summary}</p>
-              <div className="grid grid-cols-3 gap-3 mb-8">
+              <p className="eyebrow">{project.service?.title || "Project"} • {project.location}</p>
+              <h1 className="font-heading text-4xl leading-tight text-steel lg:text-5xl">{project.title}</h1>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">{project.summary}</p>
+              <div className="mt-6 grid grid-cols-3 gap-3">
                 {m.map((x) => (
                   <div key={x.k} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center">
-                    <p className="font-heading text-xl text-brand leading-none">{x.v}</p>
-                    <p className="text-xs font-semibold text-steel mt-1">{x.k}</p>
+                    <p className="font-heading text-xl leading-none text-brand">{x.v}</p>
+                    <p className="mt-1 text-xs font-semibold text-steel">{x.k}</p>
                   </div>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/quote" className="bg-brand text-white px-8 py-3 rounded-xl font-semibold hover:brightness-110">Get Similar Result</Link>
-                <Link href="/contact" className="border border-slate-300 px-8 py-3 rounded-xl font-semibold hover:border-brand">Talk to Engineer</Link>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/quote" className="rounded-xl bg-brand px-7 py-3 font-semibold text-white shadow-md shadow-brand/20 transition hover:brightness-110">Get a similar result</Link>
+                <Link href="/contact" className="rounded-xl border border-slate-300 px-7 py-3 font-semibold transition hover:border-brand hover:text-brand">Talk to an engineer</Link>
               </div>
             </div>
-            <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-2xl bg-slate-100">
+            <div className="relative h-[320px] overflow-hidden rounded-2xl bg-slate-100 shadow-2xl sm:h-[420px]">
               <Image src={project.image || "/assets/images/factory.jpg"} alt={project.title} fill className="object-cover" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 bg-slate-50">
-        <div className="container max-w-4xl mx-auto">
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl bg-white border p-6">
-              <h3 className="font-semibold text-steel mb-2">Challenge</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{project.body?.split("Scope:")[0]?.replace("Challenge:", "").trim() || project.summary}</p>
+      <section className="section bg-slate-50">
+        <div className="container max-w-4xl">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="font-semibold text-steel">Challenge</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{project.body?.split("Scope:")[0]?.replace("Challenge:", "").trim() || project.summary}</p>
             </div>
-            <div className="rounded-3xl bg-white border p-6">
-              <h3 className="font-semibold text-steel mb-2">Scope</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{project.body?.split("Result:")[0]?.split("Scope:")[1]?.trim() || "Full install + commissioning + spares + training."}</p>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="font-semibold text-steel">Scope</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{project.body?.split("Result:")[0]?.split("Scope:")[1]?.trim() || "Full install + commissioning + spares + training."}</p>
             </div>
-            <div className="rounded-3xl bg-brand text-white p-6">
-              <h3 className="font-semibold mb-2">Result</h3>
-              <p className="text-sm leading-relaxed">{project.body?.split("Result:")[1]?.trim() || "On time, on budget, audit-ready."}</p>
+            <div className="rounded-2xl bg-brand p-6 text-white">
+              <h3 className="font-semibold">Result</h3>
+              <p className="mt-2 text-sm leading-relaxed">{project.body?.split("Result:")[1]?.trim() || "On time, on budget, audit-ready."}</p>
+              <ul className="mt-5 space-y-2 border-t border-white/20 pt-4 text-xs text-white/85">
+                <li>✓ 2-year workmanship warranty</li>
+                <li>✓ EBK-stamped as-builts and test certs</li>
+                <li>✓ Spares kit and O&M manual included</li>
+              </ul>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 rounded-3xl border bg-white p-8">
-            <h3 className="font-heading text-xl text-steel mb-2">{delivered.title}</h3>
-            <p className="text-xs font-semibold tracking-wider uppercase text-slate-500 mb-4">{delivered.items.length} deliverables • Detailed for this project • Not generic</p>
-            <ul className="grid gap-3 sm:grid-cols-2 text-sm text-slate-700">
-              {delivered.items.map((it, idx) => (
-                <li key={idx} className="flex gap-2 rounded-xl border bg-slate-50 p-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{idx + 1}</span>
-                  <span className="leading-relaxed">{it}</span>
-                </li>
-              ))}
-            </ul>
+      <section className="section bg-white">
+        <div className="container max-w-4xl">
+          <div className="section-head">
+            <p className="eyebrow">Handover file</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel">{delivered.title}</h2>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{delivered.items.length} deliverables • Detailed for this project • Not generic</p>
           </div>
+          <ul className="grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
+            {delivered.items.map((it, idx) => (
+              <li key={idx} className="flex gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{idx + 1}</span>
+                <span className="leading-relaxed">{it}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <div className="mt-10 text-center">
-            <h3 className="font-heading text-2xl text-steel mb-3">Want this for your plant?</h3>
-            <p className="text-slate-600 mb-6">We’ll audit your site in 1 day and send a fixed-price proposal in 24h.</p>
-            <Link href="/quote" className="bg-brand text-white px-8 py-4 rounded-xl font-semibold hover:brightness-110">Request Site Audit</Link>
+      <section className="section-tight bg-brand text-white">
+        <div className="container text-center">
+          <h2 className="font-heading text-3xl leading-tight sm:text-4xl">Want this result for your plant?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/90">We’ll audit your site in 1 day and send a fixed-price proposal in 24h — spares, timeline, KEBS docs and 2-year warranty.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Request site audit</Link>
+            <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>
           </div>
         </div>
       </section>

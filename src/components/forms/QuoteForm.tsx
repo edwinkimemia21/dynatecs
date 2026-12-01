@@ -67,7 +67,7 @@ export function QuoteForm({ compact = false, serviceOptions = [] as string[] }) 
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="bg-slate-50 rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" noValidate>
       {/* honeypot */}
       <div className="absolute left-[-9999px] top-[-9999px]" aria-hidden>
         <label htmlFor="quote-website">Website</label>

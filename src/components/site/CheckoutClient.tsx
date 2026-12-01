@@ -6,6 +6,7 @@ import Image from "next/image";
 import { toast } from "sonner";
 import { ShoppingCart, Trash2, Plus, Minus, ShieldCheck, Truck, RefreshCw, ArrowLeft, Package, CreditCard, MapPin, User, Mail, Phone, X } from "lucide-react";
 import { useCart } from "./CartContext";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { getPrice, formatKES } from "@/lib/ppePricing";
 
 type Product = {
@@ -99,31 +100,26 @@ export function CheckoutClient({ categories }: { categories: Category[] }) {
 
   if (cartDetails.length === 0) {
     return (
-      <div className="container py-12">
-        <nav className="flex text-sm text-slate-500">
-          <Link href="/" className="hover:text-brand">Home</Link><span className="mx-2">/</span><span className="font-medium text-steel">Checkout</span>
-        </nav>
-        <div className="mx-auto mt-10 max-w-2xl rounded-2xl border bg-white p-10 text-center">
+      <>
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Checkout" }]} />
+        <div className="container py-16 lg:py-20">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-10">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100"><ShoppingCart className="h-8 w-8 text-slate-400" /></div>
           <h1 className="mt-4 font-heading text-2xl text-steel">Your cart is empty</h1>
           <p className="mt-2 text-sm text-slate-500">Add PPE from the shop to checkout. No account needed — order via WhatsApp in 30 seconds.</p>
           <Link href="/ppe-products" className="mt-6 inline-flex rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Browse PPE Shop</Link>
         </div>
-      </div>
+        </div>
+      </>
     );
   }
 
   return (
+    <>
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
     <div className="bg-slate-50">
-      <div className="bg-white border-b">
-        <div className="container py-4">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link><span className="mx-2">/</span><Link href="/cart" className="hover:text-brand">Cart</Link><span className="mx-2">/</span><span className="font-medium text-steel">Checkout</span>
-          </nav>
-        </div>
-      </div>
 
-      <div className="container py-8">
+      <div className="container py-8 lg:py-12">
         <div className="flex items-center gap-2">
           <div className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${step === 1 ? "bg-slate-900 text-white" : "bg-emerald-500 text-white"}`}>{step === 1 ? "1" : "✓"}</div>
           <span className={`text-sm font-semibold ${step === 1 ? "text-slate-900" : "text-emerald-700"}`}>Customer details</span>
@@ -262,5 +258,6 @@ export function CheckoutClient({ categories }: { categories: Category[] }) {
         </div>
       </div>
     </div>
+    </>
   );
 }

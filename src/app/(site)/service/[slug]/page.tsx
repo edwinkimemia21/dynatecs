@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getServiceBySlug, getServices } from "@/lib/data";
 import { buildMetadata, jsonLdService, jsonLdBreadcrumb } from "@/lib/seo";
 import { FAQ } from "@/components/site/FAQ";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -600,24 +601,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson) }} />
 
-      <div className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-brand">Services</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel">{service.title}</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title }]} />
 
       {/* Hero — pillar */}
-      <section className="py-12 lg:py-16 bg-white">
+      <section className="section bg-white">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">{service.title} • Kenya • NCA/EBK Licensed • From KES {Number(svcPricing.minPrice).toLocaleString("en-KE")}</p>
+              <p className="eyebrow">{service.title} • Kenya • NCA/EBK Licensed • From KES {Number(svcPricing.minPrice).toLocaleString("en-KE")}</p>
               <h1 className="font-heading text-4xl lg:text-5xl text-steel leading-tight mb-4">{service.title} {svcH1}</h1>
               <p className="text-lg text-slate-600 mb-2">{service.summary}</p>
               <p className="text-sm font-medium text-steel mb-4">→ {svcPricing.priceNote}</p>
@@ -634,7 +625,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               </div>
               <p className="mt-3 text-xs text-slate-500">Avg. reply 4.2h • 127 quotes last 30 days • No spam, just a proposal.</p>
             </div>
-            <div className="overflow-hidden rounded-3xl shadow-2xl relative min-h-[420px] bg-slate-100">
+            <div className="relative min-h-[320px] overflow-hidden rounded-2xl bg-slate-100 shadow-2xl lg:min-h-[420px]">
               <Image src={pillar.hero} alt={service.title} fill className="object-cover" />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/80 to-transparent p-6 text-white">
                 <p className="text-sm font-semibold">10+ yrs • 200+ installs • Insured • 2-yr warranty</p>
@@ -646,11 +637,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
 
       {/* Long-form intro — SEO + marketing */}
-      <section className="py-12 bg-white border-t">
-        <div className="container max-w-4xl mx-auto">
-          <div className="prose prose-slate max-w-none">
+      <section className="section border-t border-slate-100 bg-white pt-10">
+        <div className="container max-w-5xl">
+          <div className="columns-1 gap-10 lg:columns-2">
             {detail.intro.map((para: any, i: number) => (
-              <p key={i} className="text-slate-600 leading-relaxed mb-4">{para}</p>
+              <p key={i} className="mb-4 break-inside-avoid text-slate-600 leading-relaxed">{para}</p>
             ))}
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -666,13 +657,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Process */}
-      <section className="py-12 bg-slate-50">
+      <section className="section bg-slate-50">
         <div className="container max-w-5xl mx-auto">
-          <p className="text-center text-brand font-semibold text-sm tracking-wider uppercase mb-2">How It Works — No Surprises</p>
-          <h2 className="text-center font-heading text-3xl text-steel mb-8">From audit to handover in 4 steps</h2>
-          <div className="grid gap-6 md:grid-cols-4">
+          <div className="section-head mx-auto max-w-2xl text-center">
+            <p className="eyebrow">How it works — no surprises</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">From audit to handover in 4 steps.</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {detail.process.map((s: any) => (
-              <div key={s.step} className="rounded-2xl border bg-white p-6">
+              <div key={s.step} className="rounded-2xl border border-slate-200 bg-white p-6">
                 <p className="text-3xl font-heading text-brand">{s.step}</p>
                 <h3 className="font-semibold text-steel mt-1">{s.title}</h3>
                 <p className="text-sm text-slate-600 mt-1 leading-relaxed">{s.desc}</p>
@@ -683,15 +676,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Capabilities */}
-      <section className="py-16 bg-slate-50">
+      <section className="section bg-white">
         <div className="container">
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="text-brand font-semibold uppercase text-sm tracking-wider mb-3">What We Do</p>
-            <h2 className="font-heading text-3xl text-steel leading-tight">End-to-end {service.title.toLowerCase()} — you don’t chase subcontractors.</h2>
+          <div className="section-head mx-auto max-w-3xl text-center">
+            <p className="eyebrow">What we do</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">End-to-end {service.title.toLowerCase()} — you don’t chase subcontractors.</h2>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
             {pillar.sections.map((sec: any) => (
-              <article key={sec.title} className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+              <article key={sec.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
                 <h3 className="font-heading text-xl text-steel mb-3">{sec.title}</h3>
                 <p className="text-slate-600 mb-4 text-sm leading-relaxed">{sec.desc}</p>
                 <ul className="space-y-2 text-slate-600 text-sm">
@@ -704,9 +697,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Equipment */}
-      <section className="py-12 bg-white">
+      <section className="section-tight bg-slate-50">
         <div className="container">
-          <h3 className="font-heading text-2xl text-steel mb-6">Equipment & Systems We Handle</h3>
+          <div className="section-head">
+            <p className="eyebrow">Equipment & systems</p>
+            <h3 className="font-heading text-2xl leading-tight text-steel sm:text-3xl">The plant we work on every week.</h3>
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {pillar.equipment.map((eq: string) => (
               <div key={eq} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center text-sm font-medium text-steel">{eq}</div>
@@ -716,7 +712,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Compliance */}
-      <section className="py-10 bg-slate-900 text-white">
+      <section className="section-tight bg-slate-900 text-white">
         <div className="container">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h3 className="font-heading text-xl">Compliance Handled — You Pass First Time</h3>
@@ -728,11 +724,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Case study */}
-      <section className="py-12 bg-white">
+      <section className="section bg-white">
         <div className="container max-w-4xl mx-auto">
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8">
-            <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">Case Study</p>
-            <h3 className="font-heading text-2xl text-steel mb-4">{pillar.caseStudy.title}</h3>
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:p-8">
+            <p className="eyebrow">Case study</p>
+            <h3 className="font-heading text-2xl leading-tight text-steel">{pillar.caseStudy.title}</h3>
             <div className="grid gap-4 sm:grid-cols-3 text-sm">
               <div><p className="font-semibold text-steel">Challenge</p><p className="text-slate-600">{pillar.caseStudy.challenge}</p></div>
               <div><p className="font-semibold text-steel">Solution</p><p className="text-slate-600">{pillar.caseStudy.solution}</p></div>
@@ -744,10 +740,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Comparison */}
-      <section className="py-12 bg-slate-50">
+      <section className="section bg-slate-50">
         <div className="container max-w-4xl mx-auto">
-          <h3 className="font-heading text-2xl text-steel mb-6 text-center">How We Compare</h3>
-          <div className="overflow-x-auto rounded-2xl border bg-white">
+          <div className="section-head mx-auto max-w-2xl text-center">
+            <p className="eyebrow">How we compare</p>
+            <h3 className="font-heading text-2xl leading-tight text-steel sm:text-3xl">The difference is in the file, not the pitch.</h3>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
             <table className="w-full text-sm">
               <thead className="bg-slate-900 text-white">
                 <tr><th className="px-4 py-3 text-left">Factor</th><th className="px-4 py-3 text-left">Dynatec</th><th className="px-4 py-3 text-left">Freelance / Import</th><th className="px-4 py-3 text-left">In-house</th></tr>
@@ -768,23 +767,27 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Pricing */}
-      <section className="py-12 bg-white">
+      <section className="section bg-white">
         <div className="container max-w-3xl mx-auto text-center">
-          <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">Pricing Guidance</p>
-          <h3 className="font-heading text-2xl text-steel mb-3">No hidden costs — fixed price in 24h</h3>
-          <p className="text-slate-600 mb-6">{pillar.pricing}</p>
-          <Link href="/quote" className="inline-flex bg-brand text-white px-8 py-4 rounded-xl font-semibold hover:brightness-110">Get Your Fixed Price</Link>
-          <p className="mt-2 text-xs text-slate-500">Site audit free within Nairobi metro for contracts &gt;3 months.</p>
+          <p className="eyebrow">Pricing guidance</p>
+          <h3 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">No hidden costs — fixed price in 24h.</h3>
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-600">{pillar.pricing}</p>
+          <div className="mt-6">
+            <Link href="/quote" className="inline-flex rounded-xl bg-brand px-7 py-3.5 font-semibold text-white shadow-md shadow-brand/20 transition hover:brightness-110">Get your fixed price</Link>
+            <p className="mt-3 text-xs text-slate-500">Site audit free within Nairobi metro for contracts &gt;3 months.</p>
+          </div>
         </div>
       </section>
 
       
       {/* Challenges — why you called */}
-      <section className="py-12 bg-white border-t">
+      <section className="section bg-slate-50 border-t border-slate-100">
         <div className="container max-w-5xl mx-auto">
-          <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">Why You Called Us</p>
-          <h2 className="font-heading text-3xl text-steel mb-3">If any of these sound familiar, we’ve seen it 200+ times — and fixed it.</h2>
-          <p className="text-slate-600 mb-8 leading-relaxed">These aren’t “occasional issues”. They’re the weekly cost you stopped counting. Each one has a KES value hidden in your bill, your stops log, or your audit file. We make it visible in the 1-day audit, then remove it.</p>
+          <div className="section-head max-w-3xl">
+            <p className="eyebrow">Why you called us</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">If any of these sound familiar, we’ve seen it 200+ times — and fixed it.</h2>
+            <p className="mt-3 leading-relaxed text-slate-600">These aren’t “occasional issues”. They’re the weekly cost you stopped counting. Each one has a KES value hidden in your bill, your stops log, or your audit file. We make it visible in the 1-day audit, then remove it.</p>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {(detail.challenges || []).map((c: any) => (
               <div key={c} className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 flex gap-3">
@@ -798,13 +801,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* Deep dive — 3 pillars expanded */}
       {detail.deepDive && (
-        <section className="py-12 bg-slate-50">
+        <section className="section bg-white">
           <div className="container max-w-4xl mx-auto">
-            <p className="text-center text-brand font-semibold text-sm tracking-wider uppercase mb-2">Deep Dive — The Work Behind the Promise</p>
-            <h2 className="text-center font-heading text-3xl text-steel mb-8">Not brochure copy. The actual work we do — so you know what “done” looks like.</h2>
+            <div className="section-head mx-auto max-w-2xl text-center">
+              <p className="eyebrow">Deep dive — the work behind the promise</p>
+              <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Not brochure copy. The actual work — so you know what “done” looks like.</h2>
+            </div>
             <div className="space-y-8">
               {detail.deepDive.map((dd: any, i: number) => (
-                <div key={i} className="rounded-3xl border bg-white p-8 shadow-sm">
+                <div key={i} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
                   <h3 className="font-heading text-xl text-steel mb-4">{String(i+1).padStart(2,"0")} — {dd.title}</h3>
                   {dd.paras.map((para: any, j: number) => (
                     <p key={j} className="text-slate-600 leading-relaxed mb-3 text-sm">{para}</p>
@@ -817,10 +822,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       )}
 
       {/* Deliverables */}
-      <section className="py-12 bg-white">
+      <section className="section bg-slate-50">
         <div className="container max-w-5xl mx-auto">
-          <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">What You Get at Handover — No “We’ll Send Later”</p>
-          <h2 className="font-heading text-3xl text-steel mb-6">A file, not a handshake. Your auditor will thank you.</h2>
+          <div className="section-head max-w-3xl">
+            <p className="eyebrow">What you get at handover — no “we’ll send later”</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">A file, not a handshake. Your auditor will thank you.</h2>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {(detail.deliverables || []).map((d: any) => (
               <div key={d} className="rounded-2xl border bg-slate-50 p-4 flex gap-3">
@@ -835,10 +842,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* Industries */}
       {detail.industries && (
-        <section className="py-12 bg-slate-900 text-white">
+        <section className="section bg-slate-900 text-white">
           <div className="container max-w-5xl mx-auto">
-            <p className="font-semibold text-sm tracking-wider uppercase mb-2" style={{color:"#99f6e4"}}>Where We Do It — From Ruiru to Kwale</p>
-            <h2 className="font-heading text-3xl mb-6">Your industry, your dust, your shifts — we’ve done it.</h2>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Where we do it — from Ruiru to Kwale</p>
+            <h2 className="font-heading text-3xl leading-tight sm:text-4xl">Your industry, your dust, your shifts — we’ve done it.</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {detail.industries.map((ind: any) => (
                 <div key={ind.name} className="rounded-2xl border border-white/20 bg-white/10 p-5">
@@ -854,10 +861,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* ROI */}
       {detail.roiParas && (
-        <section className="py-12 bg-white">
+        <section className="section bg-white">
           <div className="container max-w-4xl mx-auto">
-            <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-2">The Maths — What It Saves, What It Returns</p>
-            <h2 className="font-heading text-3xl text-steel mb-4">This is not cost. It’s avoided cost — with a 2.7× pattern.</h2>
+            <p className="eyebrow">The maths — what it saves, what it returns</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">This is not cost. It’s avoided cost — with a 2.7× pattern.</h2>
             <div className="prose prose-slate max-w-none">
               {detail.roiParas.map((para: any, i: number) => (
                 <p key={i} className="text-slate-600 leading-relaxed mb-4">{para}</p>
@@ -872,10 +879,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* Testimonial */}
       {detail.testimonial && (
-        <section className="py-12 bg-slate-50">
+        <section className="section bg-slate-50">
           <div className="container max-w-3xl mx-auto">
-            <div className="rounded-3xl border bg-white p-8 shadow-sm">
-              <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">What They Say — After We Left</p>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+              <p className="eyebrow">What they say — after we left</p>
               <p className="text-lg text-steel leading-relaxed italic">“{detail.testimonial.quote}”</p>
               <p className="mt-4 text-sm font-semibold text-steel">{detail.testimonial.author} — <span className="text-slate-600 font-normal">{detail.testimonial.role}</span></p>
             </div>
@@ -885,7 +892,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* Guarantee */}
       {detail.guarantee && (
-        <section className="py-10 bg-amber-50 border-y border-amber-200">
+        <section className="section-tight bg-amber-50 border-y border-amber-200">
           <div className="container max-w-4xl mx-auto">
             <h3 className="font-heading text-2xl text-steel mb-3">Our Guarantee — In Writing, Not in Words</h3>
             <p className="text-slate-700 leading-relaxed">{detail.guarantee}</p>
@@ -894,27 +901,16 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </section>
       )}
 
-      {/* Mid CTA */}
-      <section className="py-10 bg-brand text-white">
-        <div className="container max-w-4xl mx-auto text-center">
-          <h2 className="font-heading text-3xl mb-3">Seen enough? Let’s audit 1 line in 1 day — free in Nairobi metro.</h2>
-          <p className="mb-6 text-white/90 leading-relaxed">You’ll get photos, not a pitch — and a fixed price in 24h with spares, timeline, and warranty. No provisional sums. No “we’ll send docs later”.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/quote" className="bg-white text-brand px-8 py-4 rounded-xl font-semibold">Get Fixed-Price in 24h</Link>
-            <a href="tel:+254143293534" className="border border-white px-8 py-4 rounded-xl font-semibold">Call Engineer +254 143 293 534</a>
-          </div>
-        </div>
-      </section>
-
 <FAQ title={`${service.title} — FAQ`} subtitle="Answers that unblock your purchase order." items={pillar.faqs} />
 
-      <section className="py-12 bg-brand text-white">
+      <section className="section-tight bg-brand text-white">
         <div className="container text-center">
-          <h2 className="font-heading text-4xl mb-4">Stop Firefighting. Start Planning.</h2>
-          <p className="max-w-2xl mx-auto mb-6 text-lg leading-relaxed">Get a fixed-price, audit-backed proposal for {service.title.toLowerCase()} — reply in 4.2h average.</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/quote" className="bg-white text-brand px-8 py-4 rounded-xl font-semibold">Get Quote in 24h</Link>
-            <a href="tel:+254143293534" className="border border-white px-8 py-4 rounded-xl font-semibold">Call Engineer</a>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Ready when you are</p>
+          <h2 className="mt-2 font-heading text-3xl leading-tight sm:text-4xl">Stop firefighting. Start planning.</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-white/90">Get a fixed-price, audit-backed proposal for {service.title.toLowerCase()} — reply in 4.2h average.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Get a quote in 24h</Link>
+            <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>
           </div>
         </div>
       </section>

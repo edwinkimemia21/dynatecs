@@ -13,7 +13,7 @@ export function StickyCta() {
   }, []);
   if (!show) return null;
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 border-t bg-white/95 backdrop-blur-md shadow-lg lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden">
       <div className="container flex items-center justify-between gap-3 py-3">
         <div>
           <p className="text-sm font-semibold text-steel leading-none">Need a quote in 24h?</p>

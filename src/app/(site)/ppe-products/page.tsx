@@ -5,6 +5,7 @@ import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
 import { getPpeCatalog } from "@/lib/data";
 import { PpeShop } from "@/components/site/PpeShop";
 import { PpeBundleBuilder } from "@/components/site/PpeBundleBuilder";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -24,23 +25,15 @@ export default async function PpePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <section className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel">PPE Shop</span>
-          </nav>
-        </div>
-      </section>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "PPE Shop" }]} />
 
       {/* Hero - shop focused */}
-      <section className="py-10 bg-white border-b">
+      <section className="section-tight border-b border-slate-200 bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
-              <p className="text-brand font-semibold uppercase tracking-[0.2em] text-xs mb-3">PPE Shop • Order on WhatsApp • No account needed</p>
-              <h1 className="font-heading text-4xl sm:text-5xl text-steel leading-tight">PPE Shop — Straight to Site, No Kariokor Run</h1>
+              <p className="eyebrow">PPE shop • Order on WhatsApp • No account needed</p>
+              <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl">PPE shop — straight to site, no Kariokor run.</h1>
               <p className="text-slate-600 mt-4 leading-relaxed">Add helmets, gloves, boots, respirators & hi-vis to cart. Checkout on WhatsApp in 30 seconds — we confirm stock, attach KEBS docs and dispatch from Ruiru in 24h. Bulk 50+ kits from <span className="font-bold text-steel">KES 8,200 / kit</span>.</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href="#shop" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">Shop now ↓</a>
@@ -53,8 +46,8 @@ export default async function PpePage() {
                 <span className="inline-flex items-center gap-1.5 rounded-full border bg-slate-50 px-3 py-1">KEBS certified</span>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded-2xl border bg-slate-50 p-3">
-              <div className="relative h-[340px] overflow-hidden rounded-xl">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3">
+              <div className="relative h-[280px] overflow-hidden rounded-xl sm:h-[340px]">
                 <Image src="/assets/images/stocking.png" alt="PPE assortment" fill className="object-cover" />
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
@@ -68,7 +61,7 @@ export default async function PpePage() {
       </section>
 
       {!hasData && (
-        <section className="py-12 bg-slate-50">
+        <section className="section-tight bg-slate-50">
           <div className="container text-center">
             <p className="text-slate-600">Shop is updating. WhatsApp us on <a href="https://wa.me/254143293534" className="text-brand font-semibold">+254 143 293 534</a> or <Link href="/quote" className="text-brand font-semibold">request a quote</Link>.</p>
           </div>
@@ -84,7 +77,7 @@ export default async function PpePage() {
       )}
 
       {hasData && (
-        <section id="bundle" className="py-10 bg-white border-t">
+        <section id="bundle" className="section-tight border-t border-slate-200 bg-white">
           <div className="container">
             <div className="mb-6 text-center">
               <h2 className="font-heading text-2xl text-steel">Still want a bundle quote?</h2>
@@ -99,11 +92,14 @@ export default async function PpePage() {
         </section>
       )}
 
-      <section className="py-12 bg-slate-50 border-t">
-        <div className="container max-w-5xl mx-auto">
-          <h2 className="font-heading text-2xl text-steel mb-2 text-center">Why Kenyan Safety Officers Buy PPE from Dynatec — Not Kariokor</h2>
-          <p className="text-center text-sm text-slate-500 mb-6">32 products • 8 categories • 180 crews kitted • 12 → 0 OSHA obs (Kwale, 6 mo) • 4.5/5 (100+ reviews)</p>
-          <div className="grid gap-4 lg:grid-cols-3 mb-6">
+      <section className="section border-t border-slate-200 bg-slate-50">
+        <div className="container">
+          <div className="section-head mx-auto max-w-3xl text-center">
+            <p className="eyebrow">Why buy from Dynatec</p>
+            <h2 className="font-heading text-2xl leading-tight text-steel sm:text-3xl">Why Kenyan safety officers buy PPE from Dynatec — not Kariokor.</h2>
+            <p className="mt-2 text-sm text-slate-500">32 products • 8 categories • 180 crews kitted • 12 → 0 OSHA observations (Kwale, 6 months) • 4.5/5 (100+ reviews)</p>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl border bg-white p-5">
               <h3 className="font-semibold text-steel">KEBS D-Mark + Batch Docs</h3>
               <p className="text-sm text-slate-600 leading-relaxed mt-1">Every lot: KEBS D-mark + EN test report — EN 397 helmets, EN 388/374 gloves, EN ISO 20345 S3 boots, EN 149 masks. Docs stapled to delivery note for your DOSHS file. Pass first time.</p>
@@ -141,10 +137,11 @@ export default async function PpePage() {
         </div>
       </section>
 
-      <section className="py-14 bg-slate-900 text-white">
+      <section className="section-tight bg-slate-900 text-white">
         <div className="container text-center">
-          <h2 className="font-heading text-3xl">Need help choosing?</h2>
-          <p className="mt-2 text-slate-300">WhatsApp our safety officer — we advise on size, spec and compliance in minutes.</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Need help choosing?</p>
+          <h2 className="mt-2 font-heading text-3xl leading-tight">Talk to a safety officer before you order.</h2>
+          <p className="mt-2 text-slate-300">We advise on size, spec and compliance in minutes — no account needed.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a href="https://wa.me/254143293534?text=Hello%20Dynatec%2C%20I%20need%20help%20choosing%20PPE%20for%20my%20site%20(Thika%2C%2020%20workers)." target="_blank" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-semibold text-white hover:brightness-110">Chat on WhatsApp</a>
             <a href="tel:+254143293534" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold hover:bg-white/20">Call +254 143 293 534</a>

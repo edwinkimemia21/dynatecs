@@ -10,22 +10,23 @@ export function FAQ({ title = "Frequently Asked Questions", subtitle, items }: {
       acceptedAnswer: { "@type": "Answer", text: it.a },
     })),
   };
+
   return (
-    <section className="py-16 bg-slate-50">
-      <div className="container max-w-4xl mx-auto">
-        <div className="mb-8 text-center">
-          <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">FAQ</p>
-          <h2 className="font-heading text-3xl text-steel">{title}</h2>
-          {subtitle && <p className="mt-2 text-slate-600">{subtitle}</p>}
+    <section className="section bg-slate-50">
+      <div className="container max-w-4xl">
+        <div className="section-head text-center">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">{title}</h2>
+          {subtitle && <p className="mx-auto mt-3 max-w-2xl text-slate-600">{subtitle}</p>}
         </div>
         <div className="space-y-3">
           {items.map((it) => (
-            <details key={it.q} className="group rounded-2xl border border-slate-200 bg-white p-5 open:shadow-sm">
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                <h3 className="font-semibold text-steel text-left">{it.q}</h3>
-                <span className="text-brand group-open:rotate-180 transition-transform">▼</span>
+            <details key={it.q} className="group rounded-xl border border-slate-200 bg-white px-5 py-4 open:shadow-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                <h3 className="text-left font-semibold text-steel">{it.q}</h3>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{it.a}</p>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">{it.a}</p>
             </details>
           ))}
         </div>

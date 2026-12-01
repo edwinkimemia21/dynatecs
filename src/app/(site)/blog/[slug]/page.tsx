@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getBlogPostBySlug, getBlogPosts, getPpeCatalog, getServices } from "@/lib/data";
 import { buildMetadata, jsonLdBlogPosting, jsonLdBreadcrumb } from "@/lib/seo";
-import { LeadMagnet } from "@/components/site/LeadMagnet";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { getPrice, formatKES } from "@/lib/ppePricing";
 
@@ -146,25 +146,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(posting) }} />
 
-      <div className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/blog" className="hover:text-brand">Blog</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel truncate">{post.title}</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]} />
 
-      <section className="py-12 bg-white">
+      <section className="section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">{post.tags?.[0]?.tag?.name || "Article"} • {readingMins} min read</p>
-              <h1 className="font-heading text-4xl text-steel mb-4 leading-tight">{post.title}</h1>
-              <p className="text-lg text-slate-600 mb-4">{post.excerpt}</p>
+              <p className="eyebrow">{post.tags?.[0]?.tag?.name || "Article"} • {readingMins} min read</p>
+              <h1 className="font-heading text-4xl leading-tight text-steel mb-4">{post.title}</h1>
+              <p className="text-lg leading-relaxed text-slate-600 mb-4">{post.excerpt}</p>
               <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500">
                 <span>{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-KE", { year: "numeric", month: "long", day: "numeric" }) : ""}</span>
                 <span>• {readingMins} min • {wordCount} words</span>
@@ -181,16 +171,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
               )}
             </div>
-            <div className="overflow-hidden rounded-3xl shadow-2xl relative h-[420px]">
+            <div className="relative h-[320px] overflow-hidden rounded-2xl shadow-2xl sm:h-[420px]">
               <Image src={post.coverImage || "/assets/images/meta.jpg"} alt={post.title} fill className="object-cover" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 bg-white">
+      <section className="bg-white pb-14 sm:pb-16 lg:pb-20">
         <div className="container">
-          <div className="grid gap-8 lg:grid-cols-[1fr_360px] xl:gap-10 items-start">
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_360px] xl:gap-10">
             {/* Main article column */}
             <div className="min-w-0">
               <article className="prose prose-slate max-w-none">
@@ -198,7 +188,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </article>
 
               {/* Author box — subject-specific */}
-              <div className="mt-10 rounded-3xl border bg-slate-50 p-6 flex gap-4">
+              <div className="mt-10 flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 lg:p-6">
                 <div className="h-12 w-12 rounded-full bg-brand text-white flex items-center justify-center font-bold shrink-0">{meta.author.initials}</div>
                 <div>
                   <p className="font-semibold text-steel">{meta.author.name} <span className="text-xs font-normal text-slate-500">• {meta.author.role}</span></p>
@@ -209,14 +199,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
               {/* Lead magnet — subject-specific */}
               <div className="mt-8">
-                <div className="rounded-3xl border border-brand/20 bg-white p-6">
+                <div className="rounded-2xl border border-brand/20 bg-white p-5 lg:p-6">
                   <h3 className="font-semibold text-steel">{meta.magnet.title}</h3>
                   <p className="text-sm text-slate-600 mt-1">{meta.magnet.desc}</p>
                   <Link href={meta.magnet.href} className="mt-3 inline-flex bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110">Get magnet →</Link>
                 </div>
               </div>
 
-              <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-8">
+              <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:p-8">
                 <h3 className="font-semibold text-steel mb-2">{meta.help.title}</h3>
                 <p className="text-slate-600 mb-4 text-sm">{meta.help.desc}</p>
                 <div className="flex flex-wrap gap-3">
@@ -233,7 +223,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
 
             {/* Sidebar — PPEs + Services */}
-            <aside className="space-y-6 lg:sticky lg:top-24 self-start">
+            <aside className="space-y-5 self-start lg:sticky lg:top-28">
               {/* PPE Products Card */}
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="bg-slate-900 px-5 py-4 text-white">
@@ -351,11 +341,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      <section className="py-12 bg-slate-50 border-t">
-        <div className="container max-w-3xl mx-auto text-center">
+      <section className="section-tight border-t border-slate-200 bg-slate-50">
+        <div className="container max-w-3xl text-center">
           <h3 className="font-heading text-2xl text-steel mb-3">Want the checklist without the form?</h3>
           <p className="text-slate-600 mb-4 text-sm">Email <a href="mailto:info@dynatecltd.com" className="text-brand font-semibold">info@dynatecltd.com</a> with subject “{meta.checklistSubject}” and we’ll reply with PDF + spares pricing.</p>
           <Link href="/blog" className="text-sm font-semibold text-brand hover:underline">← Back to all articles</Link>
+        </div>
+      </section>
+
+      <section className="section-tight bg-brand text-white">
+        <div className="container text-center">
+          <h2 className="font-heading text-3xl leading-tight sm:text-4xl">Need this checklist applied on site?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/90">Book a 1-day audit — we turn the checklist into a priced action plan in 24h, with KEBS docs and a 2-year warranty.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Request a quote</Link>
+            <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>
+          </div>
         </div>
       </section>
     </>

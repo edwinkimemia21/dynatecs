@@ -64,29 +64,29 @@ export function ContactForm() {
 
       <div>
         <Label htmlFor="contact-name">Full Name</Label>
-        <Input id="contact-name" placeholder="Your Name" autoComplete="name" {...register("name")} aria-invalid={!!errors.name} className="rounded-2xl shadow-sm" />
+        <Input id="contact-name" placeholder="Your Name" autoComplete="name" {...register("name")} aria-invalid={!!errors.name} className="rounded-xl shadow-sm" />
         {errors.name && <span className="field-error-message">{errors.name.message}</span>}
       </div>
 
       <div>
         <Label htmlFor="contact-phone">Phone Number</Label>
-        <Input id="contact-phone" type="tel" placeholder="Your Phone Number" autoComplete="tel" {...register("phone")} aria-invalid={!!errors.phone} className="rounded-2xl shadow-sm" />
+        <Input id="contact-phone" type="tel" placeholder="Your Phone Number" autoComplete="tel" {...register("phone")} aria-invalid={!!errors.phone} className="rounded-xl shadow-sm" />
         {errors.phone && <span className="field-error-message">{errors.phone.message}</span>}
       </div>
 
       <div>
         <Label htmlFor="contact-email">Email Address</Label>
-        <Input id="contact-email" type="email" placeholder="Your Email" autoComplete="email" {...register("email")} aria-invalid={!!errors.email} className="rounded-2xl shadow-sm" />
+        <Input id="contact-email" type="email" placeholder="Your Email" autoComplete="email" {...register("email")} aria-invalid={!!errors.email} className="rounded-xl shadow-sm" />
         {errors.email && <span className="field-error-message">{errors.email.message}</span>}
       </div>
 
       <div>
         <Label htmlFor="contact-message">Message</Label>
-        <Textarea id="contact-message" rows={5} placeholder="Your Message" {...register("message")} aria-invalid={!!errors.message} className="rounded-2xl shadow-sm resize-none" />
+        <Textarea id="contact-message" rows={5} placeholder="Your Message" {...register("message")} aria-invalid={!!errors.message} className="resize-none rounded-xl shadow-sm" />
         {errors.message && <span className="field-error-message">{errors.message.message}</span>}
       </div>
 
-      <Button type="submit" variant="brand" className="w-full rounded-2xl py-3 shadow-lg shadow-brand/20" disabled={isSubmitting}>
+      <Button type="submit" variant="brand" className="w-full rounded-xl py-3 shadow-lg shadow-brand/20" disabled={isSubmitting}>
         {isSubmitting ? "Sending…" : "Send Message"}
       </Button>
     </form>

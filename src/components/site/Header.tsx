@@ -126,7 +126,7 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-md transition-shadow ${scrolled ? "shadow-md" : "border-slate-200"}`}
     >
-      <div className="container flex h-16 items-center justify-between lg:h-[4.5rem]">
+      <div className="container flex h-16 items-center justify-between gap-4 lg:h-[4.75rem]">
         <Link href="/" className="flex-shrink-0">
           <Image src="/assets/images/logo.png" alt="Dynatec Industrial Solutions" width={160} height={48} className="h-10 w-auto lg:h-12" priority />
         </Link>
@@ -262,7 +262,7 @@ export function Header() {
           </Link>
           <Link
             href="/quote"
-            className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-all duration-200 hover:brightness-110"
           >
             Get Your Quote
           </Link>
@@ -380,7 +380,7 @@ export function Header() {
             <Link
               href="/quote"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand/20 hover:brightness-110"
             >
               Get Your Quote
             </Link>

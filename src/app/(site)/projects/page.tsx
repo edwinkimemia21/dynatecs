@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
 import { getProjects } from "@/lib/data";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 export const revalidate = 3600;
 
@@ -31,21 +32,13 @@ export default async function ProjectsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
-      <div className="bg-slate-50 border-b border-slate-200 py-4">
-        <div className="container">
-          <nav className="flex text-sm text-slate-500">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <span className="font-medium text-steel">Projects</span>
-          </nav>
-        </div>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
 
-      <section className="py-16 bg-white">
+      <section className="section bg-white">
         <div className="container text-center">
-          <p className="text-brand font-semibold text-sm tracking-wider uppercase mb-3">200+ Installs Since 2015 • Ruiru → Thika → Athi → Kwale → National</p>
-          <h1 className="font-heading text-4xl lg:text-5xl text-steel mb-4 leading-tight">Engineering Projects That Deliver Real Industrial Impact — Measured Before/After</h1>
-          <p className="text-slate-600 max-w-3xl mx-auto text-lg leading-relaxed">Every card below is a field record, not marketing: challenge → scope → measured result → handover file. 6 flagship cases with 2-year warranty, EBK-stamped docs, and spares kit.</p>
+          <p className="eyebrow">200+ installs since 2015 • Ruiru → Thika → Athi → Kwale → National</p>
+          <h1 className="mx-auto max-w-4xl font-heading text-4xl leading-tight text-steel lg:text-5xl">Engineering projects that deliver real industrial impact — measured before and after.</h1>
+          <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">Every card below is a field record, not marketing: challenge → scope → measured result → handover file. 6 flagship cases with 2-year warranty, EBK-stamped docs and spares kit.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs">
             <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Thika -72% downtime</span>
             <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Athi penalties 0 • 32% saving</span>
@@ -57,14 +50,21 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-slate-50">
+      <section className="section bg-slate-50">
         <div className="container">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="section-head flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="eyebrow">Flagship case studies</p>
+              <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Proof from six Kenyan sites.</h2>
+            </div>
+            <p className="text-sm text-slate-500">Measured before/after • 2-year warranty • Handover file included</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {projects.map((p: any) => {
               const e = enrich[p.slug] || { metric: p.service?.title || "Turnkey", service: p.service?.title || "Engineering", duration: "On time", result: p.summary.slice(0, 40), compliance: "NCA • EBK" };
               const dateStr = p.createdAt ? new Date(p.createdAt).toLocaleDateString("en-KE", { year: "numeric", month: "short" }) : "";
               return (
-              <Link key={p.slug} href={`/projects/${p.slug}`} className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-lg hover:border-brand/20 transition flex flex-col">
+              <Link key={p.slug} href={`/projects/${p.slug}`} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand/20 hover:shadow-lg lg:p-5">
                 <div className="mb-4 overflow-hidden rounded-2xl relative h-48">
                   <Image src={p.image || "/assets/images/factory.jpg"} alt={p.title} fill className="object-cover group-hover:scale-105 transition duration-500" />
                   <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand shadow">{e.metric}</span>
@@ -75,7 +75,7 @@ export default async function ProjectsPage() {
                 <p className="text-slate-600 mt-2 text-sm leading-relaxed line-clamp-2">{p.summary}</p>
                 <p className="mt-2 text-xs font-semibold text-brand">{e.result}</p>
                 {p.location && <p className="text-xs text-slate-500 mt-1">📍 {p.location} • {e.compliance}</p>}
-                <span className="mt-3 inline-flex text-sm font-semibold text-brand group-hover:underline">Read case study → challenge • scope • result • handover</span>
+                <span className="mt-3 inline-flex text-sm font-semibold text-brand group-hover:underline">Read the case study →</span>
               </Link>
             )})}
           </div>
@@ -83,27 +83,30 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
-        <div className="container max-w-5xl mx-auto">
-          <h2 className="font-heading text-3xl text-steel mb-6 text-center">How We Keep Projects On Time, On Budget, Audit-Ready</h2>
-          <div className="grid gap-6 lg:grid-cols-3 mb-8">
-            <div className="rounded-2xl border bg-slate-50 p-6 text-center">
+      <section className="section bg-white">
+        <div className="container">
+          <div className="section-head mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Delivery discipline</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">How we keep projects on time, on budget, audit-ready.</h2>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
               <p className="font-heading text-2xl text-brand">Day 1→2</p>
               <h3 className="font-semibold text-steel">Audit → Fixed Price</h3>
               <p className="text-sm text-slate-600 leading-relaxed">Walk line, photo report, 1-day audit (free Nairobi metro &gt;3 mo) → 24h proposal with spares, timeline, warranty.</p>
             </div>
-            <div className="rounded-2xl border bg-slate-50 p-6 text-center">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
               <p className="font-heading text-2xl text-brand">-72% • 0 • 98.1%</p>
               <h3 className="font-semibold text-steel">Metrics, Not Marketing</h3>
               <p className="text-sm text-slate-600 leading-relaxed">Thika -72% in 4 wks, Athi penalties 0, Kwale 0 obs, mining 98.1%. Measured before/after, not claimed.</p>
             </div>
-            <div className="rounded-2xl border bg-slate-50 p-6 text-center">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
               <p className="font-heading text-2xl text-brand">95%</p>
               <h3 className="font-semibold text-steel">Docs That Pass First Time</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">EBK-stamped, NDT, thermography 68°C→xx, earthing 3.2Ω, O&M + spares list + training log.</p>
+              <p className="text-sm text-slate-600 leading-relaxed">EBK-stamped, NDT, thermography 68°C→41°C, earthing 3.2Ω, O&M + spares list + training log.</p>
             </div>
           </div>
-          <div className="prose prose-slate max-w-none text-sm leading-relaxed text-slate-600">
+          <div className="mt-8 max-w-5xl text-sm leading-relaxed text-slate-600">
             <p>
               Dynatec has delivered <strong>200+ engineering projects in Kenya</strong> — from <Link href="/service/mechanical-engineering" className="text-brand font-semibold hover:underline">mechanical installations</Link> in Thika to <Link href="/service/electrical-engineering" className="text-brand font-semibold hover:underline">power systems</Link> in Athi River and <Link href="/service/safety-solutions" className="text-brand font-semibold hover:underline">PPE rollouts</Link> in Kwale. As an <strong>NCA Category 3 licensed contractor</strong>, we handle <Link href="/industries/manufacturing" className="text-brand font-semibold hover:underline">manufacturing</Link>, <Link href="/industries/construction" className="text-brand font-semibold hover:underline">construction</Link>, <Link href="/industries/mining" className="text-brand font-semibold hover:underline">mining</Link>, and <Link href="/industries/energy-utilities" className="text-brand font-semibold hover:underline">energy</Link> with 24–72h mobilization and 2-year warranty. Explore each <Link href="/projects/manufacturing-plant-upgrade" className="text-brand font-semibold hover:underline">case study</Link> for challenge, scope, and measured result — or <Link href="/quote" className="text-brand font-semibold hover:underline">request a site audit</Link> and get a fixed-price proposal in 24h.
             </p>
@@ -111,11 +114,15 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-brand text-white">
+      <section className="section-tight bg-brand text-white">
         <div className="container text-center">
-          <h2 className="font-heading text-4xl mb-4">Need a Partner Who Owns the Audit File?</h2>
-          <p className="max-w-2xl mx-auto mb-8 text-lg leading-relaxed">Thika proved -72%, Athi 0 penalties — we do the same audit for you in 1 day. Ruiru 24h • National 72h • 4.2h reply.</p>
-          <Link href="/quote" className="bg-white text-brand px-8 py-4 rounded-xl font-semibold inline-flex">Request Audit in 24h</Link>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Your site, next case study</p>
+          <h2 className="mt-2 font-heading text-3xl leading-tight sm:text-4xl">Need a partner who owns the audit file?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-white/90">Thika proved -72%, Athi 0 penalties — we do the same audit for you in 1 day. Ruiru 24h • National 72h • 4.2h reply.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Request audit in 24h</Link>
+            <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>
+          </div>
         </div>
       </section>
     </>

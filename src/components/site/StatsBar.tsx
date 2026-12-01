@@ -1,24 +1,28 @@
 export function StatsBar() {
   const stats = [
-    { value: "200+", label: "Installations Delivered", sub: "Across 8 industries" },
-    { value: "98.2%", label: "Uptime on Maintained Assets", sub: "Measured MTBF" },
-    { value: "10+", label: "Years in Kenya", sub: "NCA • EBK Licensed" },
-    { value: "24–72h", label: "Avg. Response & Mobilization", sub: "Nairobi + site teams" },
-    { value: "100%", label: "OSHA 2007 Compliant", sub: "Insured & audited" },
+    { value: "200+", label: "Installs delivered", sub: "Across 8 industries" },
+    { value: "98.2%", label: "Uptime on maintained lines", sub: "Measured MTBF" },
+    { value: "10+", label: "Years in Kenya", sub: "NCA 3 • EBK licensed" },
+    { value: "24–72h", label: "Mobilization, Ruiru → site", sub: "3 mobile teams" },
+    { value: "2-yr", label: "Workmanship warranty", sub: "Insured & bonded" },
   ];
+
   return (
-    <section className="bg-slate-900 text-white py-10 border-y border-slate-800">
-      <div className="container">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+    <section className="bg-slate-900 text-white">
+      <div className="container py-10 lg:py-12">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Proof, not promises</p>
+          <p className="text-xs text-slate-400">Field records 2015–2025 • 47 lines under preventive maintenance today</p>
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
           {stats.map((s) => (
-            <div key={s.label} className="pt-6 lg:pt-0 lg:px-6 first:pt-0 text-center lg:text-left">
-              <p className="font-heading text-3xl lg:text-4xl leading-none text-white">{s.value}</p>
-              <p className="mt-1 text-sm font-semibold text-white">{s.label}</p>
-              <p className="text-xs text-slate-400">{s.sub}</p>
+            <div key={s.label} className="border-l border-white/10 pl-5 first:border-0 first:pl-0 sm:first:border-l sm:first:pl-5 lg:first:border-0 lg:first:pl-0">
+              <p className="font-heading text-3xl leading-none text-white lg:text-4xl">{s.value}</p>
+              <p className="mt-2 text-sm font-semibold leading-snug text-white">{s.label}</p>
+              <p className="mt-0.5 text-xs text-slate-400">{s.sub}</p>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-slate-500">Source: Dynatec field records 2015–2025. Uptime measured on preventive contracts (n=47 lines).</p>
       </div>
     </section>
   );

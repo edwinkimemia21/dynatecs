@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 import { toast } from "./AdminToast";
 
 type Props = {
@@ -53,8 +54,8 @@ export function ImageUpload({ value, onChange, label = "Image", accept = "image/
 
       {/* Current preview */}
       {value ? (
-        <div className="relative overflow-hidden rounded-xl border bg-slate-50">
-          <img src={value} alt="preview" className="h-48 w-full object-cover" />
+        <div className="relative h-48 overflow-hidden rounded-xl border bg-slate-50">
+          <Image src={value} alt="preview" fill className="object-cover" unoptimized />
           <div className="absolute bottom-2 right-2 flex gap-1">
             <button type="button" onClick={() => inputRef.current?.click()} className="rounded-lg bg-white/90 backdrop-blur px-3 py-1 text-xs font-medium hover:bg-white">Change</button>
             <button type="button" onClick={() => onChange("")} className="rounded-lg bg-red-600 px-3 py-1 text-xs font-medium text-white hover:bg-red-700">Remove</button>
