@@ -5,6 +5,7 @@ import { getBlogPostBySlug, getBlogPosts, getPpeCatalog, getServices } from "@/l
 import { buildMetadata, jsonLdBlogPosting, jsonLdBreadcrumb } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { sanitizeHtml } from "@/lib/sanitize";
+import { flowParas } from "@/components/site/RichText";
 import { getPrice, formatKES } from "@/lib/ppePricing";
 
 export const revalidate = 3600;
@@ -86,14 +87,41 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const wordCount = rawBody.split(/\s+/).filter(Boolean).length;
   const readingMins = Math.max(3, Math.ceil(wordCount / 180));
   const headings = Array.from(rawBody.matchAll(/^## (.*$)/gm)).map((m) => m[1]);
+  const headingSlug = (s: string) =>
+    s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").slice(0, 80);
 
-  const rawHtml = rawBody
-    .replace(/^## (.*$)/gm, '<h2 id="$1" class="font-heading text-3xl text-steel mt-10 mb-4 scroll-mt-20">$1</h2>')
-    .replace(/^### (.*$)/gm, '<h3 class="font-semibold text-steel mt-6 mb-3 text-xl">$1</h3>')
-    .replace(/^\- (.*$)/gm, '<li class="ml-6 list-disc text-slate-600">$1</li>')
-    .replace(/\n\n/g, '</p><p class="text-slate-600 leading-relaxed mb-4">')
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-steel">$1</strong>');
-  const bodyHtml = sanitizeHtml(rawHtml);
+  const slugify = (s: string) =>
+    s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").slice(0, 80);
+
+  const mdInline = (s: string) =>
+    s.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-steel">$1</strong>');
+
+  // Block-based markdown → HTML: headings/lists keep structure, long text
+  // blocks are flowed into short 1–2 sentence paragraphs (first = lede)
+  // so articles read as scannable sections, not walls of text.
+  const htmlParts: string[] = [];
+  let paraIndex = 0;
+  for (const block of rawBody.split(/\n\n+/)) {
+    const t = block.trim();
+    if (!t) continue;
+    if (/^(##|###|- )/m.test(t)) {
+      const converted = t
+        .replace(/^## (.*$)/gm, (_m, h: string) => `<h2 id="${slugify(h)}" class="font-heading text-3xl text-steel mt-10 mb-4 scroll-mt-20">${mdInline(h)}</h2>`)
+        .replace(/^### (.*$)/gm, (_m, h: string) => `<h3 class="font-semibold text-steel mt-6 mb-3 text-xl">${mdInline(h)}</h3>`)
+        .replace(/^\- (.*$)/gm, (_m, li: string) => `<li class="ml-6 list-disc text-slate-600">${mdInline(li)}</li>`);
+      htmlParts.push(converted);
+      continue;
+    }
+    for (const chunk of flowParas([t])) {
+      const cls =
+        paraIndex === 0
+          ? "text-lg font-medium leading-relaxed text-steel mb-5"
+          : "text-slate-600 leading-relaxed mb-4";
+      htmlParts.push(`<p class="${cls}">${mdInline(chunk)}</p>`);
+      paraIndex++;
+    }
+  }
+  const bodyHtml = sanitizeHtml(htmlParts.join("\n"));
 
   // Subject-specific author, lead magnet and CTA per post
   const postMeta: Record<string, { author: { name: string; role: string; initials: string; bio: string }; magnet: { title: string; desc: string; cta?: string; href: string }; help: { title: string; desc: string; primary: { label: string; href: string }; secondary: { label: string; href: string } }; checklistSubject: string }> = {
@@ -163,11 +191,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {headings.length > 0 && (
                 <div className="mt-6 rounded-2xl border bg-slate-50 p-4">
                   <p className="text-xs font-bold tracking-wider uppercase text-slate-500 mb-2">On this page</p>
-                  <ul className="space-y-1 text-sm">
-                    {headings.map((h) => (
-                      <li key={h}><a href={`#${h}`} className="text-brand hover:underline">→ {h}</a></li>
-                    ))}
-                  </ul>
+                    <ul className="space-y-1 text-sm">
+                      {headings.map((h) => (
+                        <li key={h}><a href={`#${headingSlug(h)}`} className="text-brand hover:underline">→ {h}</a></li>
+                      ))}
+                    </ul>
                 </div>
               )}
             </div>
@@ -184,7 +212,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {/* Main article column */}
             <div className="min-w-0">
               <article className="prose prose-slate max-w-none">
-                <div className="text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: `<p class="text-slate-600 leading-relaxed mb-4">${bodyHtml}</p>` }} />
+                <div className="text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
               </article>
 
               {/* Author box — subject-specific */}

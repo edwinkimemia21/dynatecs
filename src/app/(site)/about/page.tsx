@@ -214,9 +214,15 @@ export default function AboutPage() {
         <div className="container">
           <div className="mx-auto max-w-4xl">
             <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Why Kenyan industry chooses Dynatec over freelance fixes and imports.</h2>
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-600">
+            <p className="mt-5 text-lg font-medium leading-relaxed text-steel">
+              Choosing an <strong>engineering company in Kenya</strong> is a bet on uptime. Freelance fixes are cheap until the line stops at 2am and no one answers.
+            </p>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600">
               <p>
-                Choosing an <strong>engineering company in Kenya</strong> is a bet on uptime. Freelance fixes are cheap until the line stops at 2am and no one answers. Dynatec is built for plants that can’t afford that call: <strong>200+ installations, 10+ years, NCA 3, EBK, KEBS and insured work</strong>. From <Link href="/service/mechanical-engineering" className="font-semibold text-brand hover:underline">mechanical installation</Link> to <Link href="/service/electrical-engineering" className="font-semibold text-brand hover:underline">power and automation</Link> to <Link href="/service/safety-solutions" className="font-semibold text-brand hover:underline">PPE that workers actually wear</Link>, we own the job from audit to commissioning — with photos, test certs and training. Our <Link href="/projects" className="font-semibold text-brand hover:underline">case studies</Link> show -72% downtime in 4 weeks and penalties cut to zero. That’s why procurement and HSE sign with us, not just engineering.
+                Dynatec is built for plants that can’t afford that call: <strong>200+ installations, 10+ years, NCA 3, EBK, KEBS and insured work</strong>. From <Link href="/service/mechanical-engineering" className="font-semibold text-brand hover:underline">mechanical installation</Link> to <Link href="/service/electrical-engineering" className="font-semibold text-brand hover:underline">power and automation</Link> to <Link href="/service/safety-solutions" className="font-semibold text-brand hover:underline">PPE that workers actually wear</Link>, we own the job from audit to commissioning — with photos, test certs and training.
+              </p>
+              <p>
+                Our <Link href="/projects" className="font-semibold text-brand hover:underline">case studies</Link> show -72% downtime in 4 weeks and penalties cut to zero. That’s why procurement and HSE sign with us, not just engineering.
               </p>
               <p>
                 Based in Ruiru but national, we combine Nairobi speed with site pragmatism: Swahili toolbox talks, spares kitting and a 4.2h average quote reply. Explore <Link href="/services" className="font-semibold text-brand hover:underline">our services</Link>, see <Link href="/industries/manufacturing" className="font-semibold text-brand hover:underline">manufacturing solutions</Link>, or <Link href="/quote" className="font-semibold text-brand hover:underline">get a fixed-price proposal in 24h</Link> — free audit in Nairobi metro.

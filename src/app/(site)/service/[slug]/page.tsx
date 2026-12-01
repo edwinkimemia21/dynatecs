@@ -5,6 +5,7 @@ import { getServiceBySlug, getServices } from "@/lib/data";
 import { buildMetadata, jsonLdService, jsonLdBreadcrumb } from "@/lib/seo";
 import { FAQ } from "@/components/site/FAQ";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { Prose, flowParas } from "@/components/site/RichText";
 
 export const revalidate = 3600;
 
@@ -636,14 +637,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </section>
 
 
-      {/* Long-form intro — SEO + marketing */}
+      {/* Long-form intro — SEO + marketing, flowed into short readable blocks */}
       <section className="section border-t border-slate-100 bg-white pt-10">
         <div className="container max-w-5xl">
-          <div className="columns-1 gap-10 lg:columns-2">
-            {detail.intro.map((para: any, i: number) => (
-              <p key={i} className="mb-4 break-inside-avoid text-slate-600 leading-relaxed">{para}</p>
-            ))}
-          </div>
+          <Prose paras={detail.intro} />
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {detail.why.map((w: any) => (
               <div key={w} className="rounded-2xl border bg-slate-50 p-4 flex gap-3">
@@ -811,7 +808,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               {detail.deepDive.map((dd: any, i: number) => (
                 <div key={i} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
                   <h3 className="font-heading text-xl text-steel mb-4">{String(i+1).padStart(2,"0")} — {dd.title}</h3>
-                  {dd.paras.map((para: any, j: number) => (
+                  {flowParas(dd.paras).map((para: any, j: number) => (
                     <p key={j} className="text-slate-600 leading-relaxed mb-3 text-sm">{para}</p>
                   ))}
                 </div>
@@ -865,10 +862,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <div className="container max-w-4xl mx-auto">
             <p className="eyebrow">The maths — what it saves, what it returns</p>
             <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">This is not cost. It’s avoided cost — with a 2.7× pattern.</h2>
-            <div className="prose prose-slate max-w-none">
-              {detail.roiParas.map((para: any, i: number) => (
-                <p key={i} className="text-slate-600 leading-relaxed mb-4">{para}</p>
-              ))}
+            <div className="mt-5">
+              <Prose paras={detail.roiParas} lede={false} dropCap={false} />
             </div>
             <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
               <p className="text-sm font-semibold text-emerald-900">We audit free in Nairobi metro for contracts &gt;3 months because the numbers sell themselves. You’ll see the KES value of the 7 stops you stopped counting — on paper, before you pay.</p>
@@ -895,7 +890,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <section className="section-tight bg-amber-50 border-y border-amber-200">
           <div className="container max-w-4xl mx-auto">
             <h3 className="font-heading text-2xl text-steel mb-3">Our Guarantee — In Writing, Not in Words</h3>
-            <p className="text-slate-700 leading-relaxed">{detail.guarantee}</p>
+            {flowParas([detail.guarantee]).map((para: string, i: number) => (
+              <p key={i} className="text-slate-700 leading-relaxed mb-3">{para}</p>
+            ))}
             <p className="mt-3 text-xs text-slate-500">NCA Category 3 • EBK-licensed • EPRA Class A • KEBS • OSHA 2007 • Insured • 10+ years • 200+ installs • Avg reply 4.2h • 127 quotes last 30 days • Ruiru HQ, Spur Mall.</p>
           </div>
         </section>
