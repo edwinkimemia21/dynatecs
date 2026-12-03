@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { buildMetadata, jsonLdBreadcrumb } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -6,8 +5,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Contact Us — Dynatec Industrial Solutions | Spur Mall, Ruiru | 4.2h Reply",
-  description: "Spur Mall, Ruiru (Thika Superhighway) — 30 min from Nairobi CBD. Call +254 143 293 534 (24/7 breakdown), WhatsApp cart in 30s, audit in 24–48h, proposal in 24h.",
+  title: "Talk to an Engineer Today — Call, WhatsApp or Visit | Dynatec Ruiru",
+  description:
+    "Breakdown? Call +254 143 293 534 (24/7). Quote? WhatsApp your photos for a same-day response. Visit Spur Mall, Ruiru. Engineer replies in 4.2h average.",
   path: "/contact",
 });
 
@@ -28,9 +28,9 @@ export default function ContactPage() {
         <div className="container">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="eyebrow">Contact • Spur Mall, Ruiru • 30 min from Nairobi CBD • 4.2h average reply</p>
-              <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl">Connect with Dynatec — get an engineer, not a call center.</h1>
-              <p className="mt-4 leading-relaxed text-slate-600">Whether it’s a <Link href="/service/mechanical-engineering" className="font-semibold text-brand hover:underline">jammed conveyor at Thika</Link>, <Link href="/service/electrical-engineering" className="font-semibold text-brand hover:underline">KPLC penalties at Athi River</Link>, or <Link href="/ppe-products" className="font-semibold text-brand hover:underline">180 helmets for Kwale</Link> — you get an EBK/KETRB engineer in 4.2h average (8am–6pm EAT) and a site audit in 24–48h (Nairobi/Thika). 24/7 for breakdowns.</p>
+              <p className="eyebrow">Three ways to reach us • Fastest first</p>
+              <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl">Line down? Start here.</h1>
+              <p className="mt-4 leading-relaxed text-slate-600"><strong>Breakdown:</strong> call now — 24/7, contract clients get 4h response. <strong>Quote:</strong> WhatsApp photos of the problem for a same-day engineer reply (4.2h average). <strong>Planning ahead:</strong> book a free 47-point assessment below.</p>
 
               <div className="grid gap-4 mb-6">
                 <div className="rounded-2xl border bg-slate-50 p-4">
@@ -112,7 +112,7 @@ export default function ContactPage() {
         <div className="container">
           <div className="section-head mx-auto max-w-2xl text-center">
             <p className="eyebrow">What happens next</p>
-            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Day 1 audit, day 2 price, 72h mobilization.</h2>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">Three steps. No obligation until step three.</h2>
           </div>
           <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">

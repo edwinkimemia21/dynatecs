@@ -10,8 +10,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "PPE Shop — Helmets, Gloves, Boots & Safety Gear | Dynatec Kenya",
-  description: "Shop 32 PPE products — helmets, gloves, boots, respirators, hearing protection & hi-vis. Add to cart and order on WhatsApp. KEBS certified, 24h dispatch from Ruiru, 7-day swap.",
+  title: "PPE Workers Actually Wear — KEBS Certified, 24h Dispatch | Dynatec",
+  description:
+    "32 certified products, fit-tested on your site, 7-day swap, bulk crews from KES 8,200/kit. Order on WhatsApp in 30 seconds — dispatched from Ruiru in 24h.",
   path: "/ppe-products",
 });
 
@@ -32,9 +33,9 @@ export default async function PpePage() {
         <div className="container">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
-              <p className="eyebrow">PPE shop • Order on WhatsApp • No account needed</p>
-              <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl">PPE shop — straight to site, no Kariokor run.</h1>
-              <p className="text-slate-600 mt-4 leading-relaxed">Add helmets, gloves, boots, respirators & hi-vis to cart. Checkout on WhatsApp in 30 seconds — we confirm stock, attach KEBS docs and dispatch from Ruiru in 24h. Bulk 50+ kits from <span className="font-bold text-steel">KES 8,200 / kit</span>.</p>
+              <p className="eyebrow">PPE that stays on • No Kariokor gamble • WhatsApp ordering</p>
+              <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl">PPE your team will still be wearing at 2pm.</h1>
+              <p className="text-slate-600 mt-4 leading-relaxed">Comfort-fit, KEBS-certified, batch-documented — add to cart and check out on WhatsApp in 30 seconds. We confirm stock, attach your OSHA docs and dispatch from Ruiru in 24h. Crews of 50+ from <span className="font-bold text-steel">KES 8,200 / kit</span>, fit-tested free on your site.</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href="#shop" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">Shop now ↓</a>
                 <a href="https://wa.me/254143293534?text=Hello%20Dynatec%2C%20please%20share%20your%20PPE%20catalog%20PDF%20and%20bulk%20price%20list." target="_blank" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white hover:brightness-110">WhatsApp catalog</a>

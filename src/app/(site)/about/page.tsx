@@ -10,9 +10,9 @@ import { FAQ } from "@/components/site/FAQ";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "About Dynatec Industrial Solutions Ltd | Engineering Company in Kenya",
+  title: "The Team Behind 200+ Kenyan Plant Turnarounds | Dynatec",
   description:
-    "Dynatec Industrial Solutions Ltd is a leading engineering company in Kenya offering mechanical engineering, electrical works, industrial maintenance, and safety solutions.",
+    "Meet Dynatec Industrial Solutions: EBK-licensed engineers, 200+ installs, 98.2% uptime held on 47 lines. One partner for mechanical, electrical, maintenance, CCTV and safety.",
   path: "/about",
 });
 
@@ -33,16 +33,15 @@ export default function AboutPage() {
         <div className="container">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="eyebrow">Why choose Dynatec • Ruiru • Thika Superhighway • 2015–2025</p>
+              <p className="eyebrow">Why 200+ plants chose Dynatec • Ruiru • Since 2015</p>
               <h1 className="font-heading text-3xl leading-tight text-steel sm:text-4xl lg:text-5xl">
-                Engineering excellence built on trust — 200+ installs that stay running.
+                The team plants call when stopping is not an option.
               </h1>
               <p className="mt-5 leading-relaxed text-slate-600">
-                Dynatec Industrial Solutions Ltd is a <strong>Kenyan engineering company headquartered in Spur Mall, Ruiru</strong> — 30 minutes from Nairobi CBD — specializing in mechanical installation, electrical power and automation, industrial maintenance, project management, and <Link href="/service/safety-solutions" className="font-semibold text-brand hover:underline">KEBS-certified PPE</Link>.
-                We staff <strong>EBK-licensed engineers and KETRB technicians</strong> who do toolbox talks in Swahili and hand over with test certs, not receipts.
+                Dynatec Industrial Solutions Ltd is a <strong>Kenyan engineering company headquartered in Spur Mall, Ruiru</strong> — built for one job: keeping your production running and your auditors happy. <strong>EBK-licensed engineers and KETRB technicians</strong>, toolbox talks in Swahili, and test certs with every handover.
               </p>
               <p className="mt-4 leading-relaxed text-slate-600">
-                From <Link href="/projects/manufacturing-plant-upgrade" className="font-semibold text-brand hover:underline">Thika (14% → 3% downtime in 4 weeks, +18% throughput)</Link> to <Link href="/projects/power-system-installation" className="font-semibold text-brand hover:underline">Athi River (KPLC penalties KES 120k → 0)</Link> to <Link href="/projects/safety-ppe-rollout" className="font-semibold text-brand hover:underline">Kwale (12 → 0 OSHA observations in 6 months)</Link>, we deliver measurable uptime — with 47 production lines today at <strong>98.2% uptime</strong>.
+                From <Link href="/projects/manufacturing-plant-upgrade" className="font-semibold text-brand hover:underline">Thika (14% → 3% downtime in 4 weeks)</Link> to <Link href="/projects/power-system-installation" className="font-semibold text-brand hover:underline">Athi River (KPLC penalties KES 120k → 0)</Link> to <Link href="/projects/safety-ppe-rollout" className="font-semibold text-brand hover:underline">Kwale (12 → 0 OSHA observations)</Link> — clients stay because the meters move. <strong>47 lines run at 98.2% uptime under our care today.</strong>
               </p>
 
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -115,7 +114,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm lg:p-10">
             <p className="eyebrow">Company overview • Spur Mall, Ruiru</p>
-            <h2 className="font-heading text-3xl leading-tight text-steel">Who we are — Ruiru-based, nationally mobile.</h2>
+            <h2 className="font-heading text-3xl leading-tight text-steel">One partner for the whole plant — based 30 minutes from your gate.</h2>
             <p className="mt-4 leading-relaxed text-slate-600">Headquartered at <strong>Spur Mall, Ruiru (Thika Superhighway)</strong> with a spares warehouse and 3 mobile teams, Dynatec serves manufacturing, construction, mining, energy, logistics, healthcare, oil and gas, and government across Kenya and East Africa.</p>
             <p className="mt-3 leading-relaxed text-slate-600">We combine Nairobi speed (4.2h quote reply, 24h audit) with site pragmatism: night shifts so you keep one line running, vibration and thermography before failure, and KEBS docs per batch so you pass DOSHS first time.</p>
             <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -229,8 +228,8 @@ export default function AboutPage() {
       <section className="section-tight bg-brand text-white">
         <div className="container text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Need reliable engineering solutions?</p>
-          <h2 className="mt-2 font-heading text-3xl leading-tight sm:text-4xl">Partner with Dynatec Industrial Solutions Ltd.</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-white/90">Ruiru → Nairobi 24h • Thika/Athi 24–48h • National 72h • 4.2h average reply • 47 lines at 98.2% today.</p>
+          <h2 className="mt-2 font-heading text-3xl leading-tight sm:text-4xl">Join 200+ plants that stopped firefighting.</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/90">Start with a free 47-point assessment. Fixed price in 24h, 2-year warranty, 4.2h average reply.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Request a quote</Link>
             <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>

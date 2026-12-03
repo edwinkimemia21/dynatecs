@@ -1,10 +1,10 @@
 export function Process() {
   const steps = [
-    { n: "01", title: "Site Audit (Day 1)", desc: "We walk your line, log failures, measure loads and check compliance. You get a photo report." },
-    { n: "02", title: "Proposal + Spares (Day 2)", desc: "Fixed-price proposal with spares, timeline, warranty and KEBS docs. No hidden costs." },
-    { n: "03", title: "Mobilize & Install", desc: "Licensed crew, insured work, daily progress photos. Your production keeps running." },
-    { n: "04", title: "Test & Commission", desc: "Load tests, thermography and calibration. We don’t leave until it passes." },
-    { n: "05", title: "Handover + Training", desc: "O&M manual, spares list and operator training. 2-year workmanship warranty." },
+    { n: "01", title: "Free 47-point assessment", desc: "We walk your line with your team, photograph all 47 checkpoints and measure the losses. Zero downtime needed." },
+    { n: "02", title: "Fixed price in 24h", desc: "Every fault, its cost, and its fixed-price fix — itemised with spares, timeline and warranty." },
+    { n: "03", title: "Fix, test, prove", desc: "Licensed crew, witnessed tests, daily photo updates. You keep producing while we work." },
+    { n: "04", title: "Commission & sign off", desc: "Load tests, calibration and thermography. We leave only when the meters prove it." },
+    { n: "05", title: "Covered for 2 years", desc: "O&M manuals, spares on your shelf, trained operators — and a warranty with our phone number on it." },
   ];
 
   return (

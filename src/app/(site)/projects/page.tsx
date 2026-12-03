@@ -7,8 +7,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Engineering Projects in Kenya | 200+ Installs, Measured Impact | Dynatec",
-  description: "Thika -72% downtime in 4 weeks, Athi penalties 0, Kwale 0 obs in 6 mo, mining 98.1% on 340t, Nairobi theft -90%. 6 case studies with challenge→result, 2-year warranty.",
+  title: "Proof, Not Promises — Kenyan Plant Results | Dynatec",
+  description:
+    "Downtime 14% → 3% in 4 weeks. KPLC penalties KES 120k → 0. Theft −90% in 60 days. Every case study measured before and after — your plant could be next.",
   path: "/projects",
 });
 
@@ -36,9 +37,9 @@ export default async function ProjectsPage() {
 
       <section className="section bg-white">
         <div className="container text-center">
-          <p className="eyebrow">200+ installs since 2015 • Ruiru → Thika → Athi → Kwale → National</p>
-          <h1 className="mx-auto max-w-4xl font-heading text-4xl leading-tight text-steel lg:text-5xl">Engineering projects that deliver real industrial impact — measured before and after.</h1>
-          <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">Every card below is a field record, not marketing: challenge → scope → measured result → handover file. 6 flagship cases with 2-year warranty, EBK-stamped docs and spares kit.</p>
+          <p className="eyebrow">Measured before → after • 200+ installs since 2015</p>
+          <h1 className="mx-auto max-w-4xl font-heading text-4xl leading-tight text-steel lg:text-5xl">Every project below moved a meter. Yours is next.</h1>
+          <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">No renders, no stock photos of success — challenge, fix, measured result, handover file. Find the story closest to your plant, then claim the same free assessment.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs">
             <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Thika -72% downtime</span>
             <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Athi penalties 0 • 32% saving</span>

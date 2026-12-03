@@ -8,8 +8,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Industries Served in Kenya | 8 Sectors, 200+ Installs | Dynatec",
-  description: "Manufacturing -72% downtime, construction penalties 0, mining 98.1% availability, energy PFC 0, logistics -90% theft. 8 playbooks, 24–72h mobilization from Ruiru.",
+  title: "Engineering That Speaks Your Sector — 8 Industry Playbooks | Dynatec",
+  description:
+    "Manufacturing, construction, mining, energy, logistics, healthcare, oil & gas, government — pre-built checklists, spares and compliance docs. Pick your playbook.",
   path: "/industries",
 });
 
@@ -40,9 +41,9 @@ export default async function IndustriesPage() {
       <section className="section bg-white">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">8 industry playbooks • 200+ installs • Ruiru → national</p>
-            <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl lg:text-6xl">Tailored engineering for every industry — measured in downtime, not brochures.</h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">One engineering partner with 8 checklists, spares and docs for your regulations: <strong>OSHA 2007, NCA 3, EBK, KEBS, EPRA, MSD, PPRA</strong>. Manufacturing -72% downtime • Construction theft -90% • Mining 98.1% • Energy penalties 0.</p>
+            <p className="eyebrow">8 sectors • One assessment method • 200+ installs</p>
+            <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl lg:text-6xl">Your sector has specific ways to lose money. We know all of them.</h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">Pick your playbook: the faults we hunt first, the spares we bring, and the compliance file we build — <strong>OSHA 2007, NCA, EBK, KEBS, EPRA, MSD, PPRA</strong> handled before we arrive. Manufacturing −72% downtime • Construction theft −90% • Mining 98.1% • Energy penalties 0.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs">
               <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Thika -72% (manufacturing)</span>
               <span className="rounded-full border bg-slate-50 px-3 py-1.5 font-semibold text-steel">Athi 0 penalties (energy)</span>

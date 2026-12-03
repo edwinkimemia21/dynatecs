@@ -7,9 +7,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Services — Dynatec Industrial Solutions | 6 Services, One Audit File",
+  title: "6 Fixes, One Partner: Mechanical, Electrical, CCTV, PPE | Dynatec Kenya",
   description:
-    "Mechanical install from KES 85k/mo, electrical audit from KES 45k, 250h PM at 98.2%, CCTV 8-cam KES 280k, PPE kit KES 9,500. Ruiru → Nairobi 24h, 200+ installs.",
+    "Pick the fix you need — every service starts with a free 47-point assessment and ends with a fixed price in 24h, 2-year warranty and an audit-ready file.",
   path: "/services",
 });
 
@@ -54,12 +54,12 @@ export default async function ServicesPage() {
         <div className="container">
           <div className="grid items-end gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
             <div>
-              <p className="eyebrow">Our 6 services • Ruiru HQ • Spur Mall • 200+ installs since 2015</p>
+              <p className="eyebrow">Free 47-point assessment on every service • 200+ installs since 2015</p>
               <h1 className="font-heading text-3xl leading-tight text-steel sm:text-4xl lg:text-5xl">
-                Six services, one audit file — mechanical, electrical, maintenance, CCTV, safety and PPE.
+                Pick your fix. We handle everything after that.
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-slate-600">
-                One NCA-licensed partner from <strong>Thika to Kwale</strong>: we audit in 1 day (free in Nairobi metro for contracts &gt;3 months), propose fixed-price in 24h with spares, timeline and KEBS docs, and hand over with a 2-year warranty. No four-contractor chase.
+                One NCA-licensed partner from <strong>Thika to Kwale</strong>. We assess in 1 day, price it fixed in 24h — spares, timeline, KEBS docs and 2-year warranty itemised. If the assessment finds nothing to fix, you pay nothing.
               </p>
               <div className="mt-5 flex flex-wrap gap-2 text-xs">
                 <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-steel">200+ installs • 47 lines at 98.2%</span>
@@ -109,7 +109,7 @@ export default async function ServicesPage() {
                     <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{e.compliance}</span>
                   </div>
                   <div className="mt-auto flex items-center justify-between gap-2 pt-5">
-                    <span className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-brand">View service →</span>
+                    <span className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-brand">Get this fixed →</span>
                     <span className="text-xs font-semibold text-brand">{e.caseLabel}</span>
                   </div>
                 </div>

@@ -6,8 +6,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Request a Quote — 24h Fixed Price, 1-Day Audit, Ruiru | Dynatec",
-  description: "1-day audit (free Nairobi metro >3 mo) → 24h fixed-price proposal with spares, timeline, KEBS docs, 2-year warranty. Mechanical KES 85k/mo, electrical audit KES 45k, PPE KES 9,500.",
+  title: "Get a Fixed Price in 24h — Free Plant Assessment | Dynatec",
+  description:
+    "Free 47-point plant health assessment, fixed price in writing within 24h, 2-year warranty. Tell us your top two pains — an engineer replies in 4.2h average.",
   path: "/quote",
 });
 
@@ -26,9 +27,9 @@ export default function QuotePage() {
         <div className="container">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             <div className="lg:col-span-2">
-              <p className="eyebrow">Fixed-price proposal in 24h • 4.2h average reply</p>
-              <h1 className="font-heading text-3xl leading-tight text-steel sm:text-4xl lg:text-5xl">Request your free quote — audit in 1 day, price in 24h.</h1>
-              <p className="mt-4 leading-relaxed text-slate-600">Tell us your <strong>industry, top two pains and location/shift pattern</strong> and an EBK engineer replies in 4.2h average with an audit date. <strong>Ruiru 24h • National 72h • Free audit Nairobi metro for contracts &gt;3 months.</strong> See proof: <Link href="/projects/manufacturing-plant-upgrade" className="font-semibold text-brand hover:underline">Thika -72%</Link>, <Link href="/projects/power-system-installation" className="font-semibold text-brand hover:underline">Athi penalties 0</Link>, <Link href="/projects/safety-ppe-rollout" className="font-semibold text-brand hover:underline">Kwale 0 observations</Link>.</p>
+              <p className="eyebrow">Fixed price in 24h • Engineer replies in 4.2h</p>
+              <h1 className="font-heading text-3xl leading-tight text-steel sm:text-4xl lg:text-5xl">Tell us what hurts. We price the cure in 24h.</h1>
+              <p className="mt-4 leading-relaxed text-slate-600">Your <strong>industry, top two pains and location</strong> — that is all it takes. An EBK engineer replies in 4.2h average with an assessment date, then a fixed price in writing within 24h of the visit. <strong>If we find nothing to fix, you pay nothing.</strong> Proof: <Link href="/projects/manufacturing-plant-upgrade" className="font-semibold text-brand hover:underline">Thika −72%</Link>, <Link href="/projects/power-system-installation" className="font-semibold text-brand hover:underline">Athi penalties 0</Link>, <Link href="/projects/safety-ppe-rollout" className="font-semibold text-brand hover:underline">Kwale 0 observations</Link>.</p>
 
               <div className="space-y-4 mb-6">
                 <div className="rounded-2xl border bg-slate-50 p-4">
@@ -111,24 +112,24 @@ export default function QuotePage() {
       <section className="section bg-slate-50">
         <div className="container">
           <div className="section-head mx-auto max-w-2xl text-center">
-            <p className="eyebrow">What you get</p>
-            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">In 24 hours — not just a price.</h2>
+            <p className="eyebrow">Zero risk, full clarity</p>
+            <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">What happens after you hit send.</h2>
           </div>
           <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
               <p className="font-heading text-2xl text-brand">Day 1</p>
-              <h3 className="font-semibold text-steel mt-2">Site Audit — Photo Report (Free Nairobi metro &gt;3 mo)</h3>
-              <p className="text-sm text-slate-600 mt-1">We walk your line, measure loads (PFC log), thermal scan (68°C hotspots), vibration, and compliance gaps. You get 12-page report.</p>
+              <h3 className="font-semibold text-steel mt-2">Free 47-point assessment + photo report</h3>
+              <p className="text-sm text-slate-600 mt-1">We walk your line, measure loads, scan for hotspots and log compliance gaps. You keep the report whatever you decide.</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
               <p className="font-heading text-2xl text-brand">Day 2</p>
-              <h3 className="font-semibold text-steel mt-2">Fixed-Price Proposal + Spares + Warranty</h3>
-              <p className="text-sm text-slate-600 mt-1">Scope, BOQ, spares kit (Ruiru), timeline (you keep one line), KEBS docs, 2-year warranty — no “TBD” or dayworks.</p>
+              <h3 className="font-semibold text-steel mt-2">Fixed price in writing — spares + warranty</h3>
+              <p className="text-sm text-slate-600 mt-1">Scope, spares kit, timeline, KEBS docs, 2-year warranty — itemised so procurement approves in one sitting. No TBD, no dayworks.</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
               <p className="font-heading text-2xl text-brand">Day 3–7</p>
-              <h3 className="font-semibold text-steel mt-2">Mobilize & Commission — Daily Photos</h3>
-              <p className="text-sm text-slate-600 mt-1">Licensed crew, insured work, LOTO, test & commission (load test, earthing 3.2Ω), O&M + training, handover file.</p>
+              <h3 className="font-semibold text-steel mt-2">Fixed, tested, proven — with daily photos</h3>
+              <p className="text-sm text-slate-600 mt-1">Licensed crew, witnessed tests, O&M manuals and trained operators. You keep producing the whole time.</p>
             </div>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-2 text-xs">

@@ -7,8 +7,9 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Engineering Blog Kenya | Industrial Maintenance, PPE & Electrical Safety | Dynatec",
-  description: "Expert engineering insights, industrial maintenance guides, electrical safety tips, workplace safety articles, PPE recommendations, and industrial best practices from Dynatec Industrial Solutions Ltd Kenya.",
+  title: "Plant-Floor Lessons Worth Money | Dynatec Knowledge Hub",
+  description:
+    "Field notes from 200+ Kenyan installs: kill KPLC penalties, choose boots that pass KEBS, cut downtime without new machines. Free checklists included.",
   path: "/blog",
 });
 
@@ -29,8 +30,8 @@ export default async function BlogPage() {
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
             <span className="mb-5 inline-flex rounded-full bg-brand/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-brand">Dynatec knowledge hub</span>
-            <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl lg:text-6xl">Engineering insights, safety guidance and industrial best practice.</h1>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Practical articles on mechanical and electrical engineering, industrial maintenance, workplace safety and PPE for Kenya’s industries.</p>
+            <h1 className="font-heading text-4xl leading-tight text-steel sm:text-5xl lg:text-6xl">Plant-floor lessons that pay for themselves.</h1>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Field notes from 200+ Kenyan installs — each one ends with a free checklist you can use on Monday morning.</p>
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">

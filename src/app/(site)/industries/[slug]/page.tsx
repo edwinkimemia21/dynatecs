@@ -235,8 +235,8 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
 
       <section className="section-tight bg-brand text-white">
         <div className="container text-center">
-          <h2 className="font-heading text-3xl leading-tight sm:text-4xl">Need {industry.name} experts?</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-white/90">1-day audit → 24h fixed price → 72h mobilization. Free audit in Nairobi metro for contracts over 3 months.</p>
+          <h2 className="font-heading text-3xl leading-tight sm:text-4xl">Running {industry.name.toLowerCase()}? Start with the free assessment.</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/90">47 checkpoints, photo report, fixed price in 24h. Free in Nairobi metro — you keep the report whatever you decide.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/quote" className="rounded-xl bg-white px-7 py-3 font-semibold text-brand transition hover:bg-slate-100">Get fixed-price quote in 24h</Link>
             <a href="tel:+254143293534" className="rounded-xl border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10">Call +254 143 293 534</a>
