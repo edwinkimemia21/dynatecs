@@ -241,7 +241,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
             <div>
-              <p className="eyebrow">Kenya's industrial engineering partner</p>
+              <p className="eyebrow">Kenya&rsquo;s industrial engineering partner</p>
               <h2 className="font-heading text-3xl leading-tight text-steel sm:text-4xl">From concept to commissioning — with a file that passes audit.</h2>
               <ul className="mt-6 space-y-2.5 text-sm text-slate-600">
                 {["Mechanical, electrical, maintenance, CCTV & PPE — one partner", "47 lines at 98.2% uptime • Thika -72% • Athi penalties 0", "1-day audit → 24h fixed price → 2-year warranty"].map((p) => (
