@@ -22,6 +22,13 @@ export async function sendLeadEmail(opts: SendOpts): Promise<{ ok: boolean; id?:
   const resendKey = getEnv("RESEND_API_KEY");
   const mailFrom = getEnv("MAIL_FROM") || getEnv("SMTP_USER") || "noreply@dynatecltd.com";
   const mailTo = getEnv("MAIL_TO") || mailFrom;
+  // Quotes also go to the engineering desk so nothing waits on one inbox.
+  const quoteExtra = (getEnv("QUOTE_MAIL_TO") || "engineering@dynatecltd.com")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const recipients =
+    opts.type === "quote" ? [...new Set([mailTo, ...quoteExtra])] : [mailTo];
 
   // Try Resend first if configured
   if (resendKey) {
@@ -29,7 +36,7 @@ export async function sendLeadEmail(opts: SendOpts): Promise<{ ok: boolean; id?:
       const resend = new Resend(resendKey);
       const result = await resend.emails.send({
         from: `Dynatec Website <${mailFrom}>`,
-        to: mailTo,
+        to: recipients,
         replyTo: `${opts.name.replace(/"/g, "")} <${opts.email}>`,
         subject,
         html,
@@ -64,7 +71,7 @@ export async function sendLeadEmail(opts: SendOpts): Promise<{ ok: boolean; id?:
 
     const info = await transporter.sendMail({
       from: `"Dynatec Website" <${mailFrom}>`,
-      to: mailTo,
+      to: recipients.join(", "),
       replyTo: `"${opts.name.replace(/"/g, "")}" <${opts.email}>`,
       subject,
       html,
