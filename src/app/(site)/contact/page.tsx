@@ -131,12 +131,7 @@ export default function ContactPage() {
               <p className="text-xs text-slate-500">Licensed crew, insured, daily photos. You keep one line running.</p>
             </div>
           </div>
-          <div className="mt-8 max-w-5xl text-sm leading-relaxed text-slate-600">
-            <p>
-              Contacting <strong>Dynatec Industrial Solutions Ltd</strong> at Spur Mall, Ruiru is the fastest way to get a licensed <strong>industrial engineering company in Kenya</strong> on your site. Whether you need <Link href="/service/mechanical-engineering" className="text-brand font-semibold hover:underline">mechanical installation (Thika -72% downtime)</Link>, <Link href="/service/electrical-engineering" className="text-brand font-semibold hover:underline">electrical power and automation (Athi penalties 0)</Link>, <Link href="/service/industrial-maintenance" className="text-brand font-semibold hover:underline">preventive maintenance (Kwale 98.1%)</Link>, or <Link href="/service/safety-solutions" className="text-brand font-semibold hover:underline">PPE with KEBS docs (Kwale 0 obs)</Link>, our engineers respond in 4.2h average and audit within 24–48h in Nairobi/Thika. We serve <Link href="/industries/manufacturing" className="text-brand font-semibold hover:underline">manufacturing</Link>, <Link href="/industries/construction" className="text-brand font-semibold hover:underline">construction</Link>, <Link href="/industries/mining" className="text-brand font-semibold hover:underline">mining</Link>, and <Link href="/industries/energy-utilities" className="text-brand font-semibold hover:underline">energy</Link> — with NCA, EBK, and OSHA compliance handled. Prefer to visit? We’re 30m from Nairobi CBD via Thika Superhighway, with parking at Spur Mall. Or <Link href="/quote" className="text-brand font-semibold hover:underline">request a quote</Link> for a fixed price in 24h.
-            </p>
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs">
+          <div className="mt-8 flex flex-wrap justify-center gap-2 text-xs">
             <span className="rounded-full border bg-white px-3 py-1 font-medium text-slate-600">EBK-stamped drawings</span>
             <span className="rounded-full border bg-white px-3 py-1 font-medium text-slate-600">KEBS D-mark batch docs</span>
             <span className="rounded-full border bg-white px-3 py-1 font-medium text-slate-600">NDT + thermography</span>

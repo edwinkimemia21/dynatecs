@@ -59,10 +59,7 @@ export default async function BlogPage() {
           </div>
           <div className="mx-auto max-w-4xl text-sm leading-relaxed text-slate-600">
             <p>
-              Most <strong>engineering blogs in Kenya</strong> are generic imports. Ours is field-written by EBK-licensed engineers who maintain 47 lines across Thika, Ruiru, and Kwale. Every article answers a question we heard on site last week: <em>“Which boots pass KEBS S3?”</em> <em>“How do I stop KPLC penalties?”</em> <em>“What’s the cheapest way to cut downtime without buying new machines?”</em> That’s why procurement, HSE, and plant managers bookmark us — not for theory, but for <strong>checklists, costs, and Kenyan regs</strong> (OSHA 2007, WIBA, NCA, KEBS) they can copy into their next toolbox talk or audit file.
-            </p>
-            <p>
-              Start with <Link href="/blog/blog-essential-ppe" className="text-brand font-semibold hover:underline">essential PPE</Link> and <Link href="/blog/blog-safety-boots" className="text-brand font-semibold hover:underline">safety boots</Link> if you kit staff, <Link href="/blog/blog-preventive-maintenance" className="text-brand font-semibold hover:underline">preventive maintenance</Link> if your line stops weekly, or <Link href="/blog/blog-electrical-safety" className="text-brand font-semibold hover:underline">electrical safety checklist</Link> if your MCC runs hot. Each 800-word pillar links to the <Link href="/service/mechanical-engineering" className="text-brand font-semibold hover:underline">service</Link> that fixes it and the <Link href="/projects" className="text-brand font-semibold hover:underline">case study</Link> that proves it. Prefer a PDF? Download the <strong>OSHA compliance checklist</strong> at the end of any post — 2 pages, used by 180+ sites to pass DOSHS with zero observations — and get our spares pricing follow-up.
+              Start with <Link href="/blog/blog-essential-ppe" className="text-brand font-semibold hover:underline">essential PPE</Link> or <Link href="/quote?service=safety-solutions" className="text-brand font-semibold hover:underline">get a fit test</Link> if you kit staff — reply in 4.2h.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-2 text-xs">

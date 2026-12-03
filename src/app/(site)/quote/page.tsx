@@ -131,12 +131,7 @@ export default function QuotePage() {
               <p className="text-sm text-slate-600 mt-1">Licensed crew, insured work, LOTO, test & commission (load test, earthing 3.2Ω), O&M + training, handover file.</p>
             </div>
           </div>
-          <div className="mt-8 max-w-5xl text-sm leading-relaxed text-slate-600">
-            <p>
-              Requesting a <strong>quote from an industrial engineering company in Kenya</strong> shouldn’t take a week. At Dynatec, <strong>Spur Mall, Ruiru</strong> is 30m from Nairobi CBD, and our mobile teams cover Thika, Athi River, Mombasa, Kisumu, and Nakuru. Whether it’s <Link href="/service/mechanical-engineering" className="text-brand font-semibold hover:underline">mechanical installation (Thika -72% in 4 wks)</Link>, <Link href="/service/electrical-engineering" className="text-brand font-semibold hover:underline">electrical power (Athi 0 penalties, 32% saving)</Link>, <Link href="/service/industrial-maintenance" className="text-brand font-semibold hover:underline">preventive maintenance (Kwale 98.1% on 340t)</Link>, or <Link href="/service/safety-solutions" className="text-brand font-semibold hover:underline">PPE with KEBS docs (Kwale 0 obs)</Link>, we reply in 4.2h average and audit in 24–48h. We’ve delivered <strong>200+ projects</strong> for <Link href="/industries/manufacturing" className="text-brand font-semibold hover:underline">manufacturing</Link>, <Link href="/industries/construction" className="text-brand font-semibold hover:underline">construction</Link>, and <Link href="/industries/mining" className="text-brand font-semibold hover:underline">mining</Link> — with NCA, EBK, and OSHA compliance handled. Fill the form, or call <a href="tel:+254143293534" className="text-brand font-semibold hover:underline">+254 143 293 534</a> for an immediate engineer. See <Link href="/projects" className="text-brand font-semibold hover:underline">6 case studies</Link> or <Link href="/ppe-products" className="text-brand font-semibold hover:underline">32 PPE products</Link> while you wait.
-            </p>
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs">
+          <div className="mt-8 flex flex-wrap justify-center gap-2 text-xs">
             {["Free Site Audit (Nairobi)", "24h Fixed Price", "2-Year Warranty", "KEBS Docs per Batch", "NCA 3 • EBK • OSHA", "47 Lines at 98.2% Today"].map((k) => (
               <span key={k} className="rounded-full border bg-white px-3 py-1 font-medium text-slate-600">{k}</span>
             ))}

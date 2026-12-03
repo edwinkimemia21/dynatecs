@@ -106,14 +106,6 @@ export default async function ProjectsPage() {
               <p className="text-sm text-slate-600 leading-relaxed">EBK-stamped, NDT, thermography 68°C→41°C, earthing 3.2Ω, O&M + spares list + training log.</p>
             </div>
           </div>
-          <div className="mt-8 max-w-5xl space-y-3 text-sm leading-relaxed text-slate-600">
-            <p>
-              Dynatec has delivered <strong>200+ engineering projects in Kenya</strong> — from <Link href="/service/mechanical-engineering" className="text-brand font-semibold hover:underline">mechanical installations</Link> in Thika to <Link href="/service/electrical-engineering" className="text-brand font-semibold hover:underline">power systems</Link> in Athi River and <Link href="/service/safety-solutions" className="text-brand font-semibold hover:underline">PPE rollouts</Link> in Kwale. As an <strong>NCA Category 3 licensed contractor</strong>, we handle <Link href="/industries/manufacturing" className="text-brand font-semibold hover:underline">manufacturing</Link>, <Link href="/industries/construction" className="text-brand font-semibold hover:underline">construction</Link>, <Link href="/industries/mining" className="text-brand font-semibold hover:underline">mining</Link>, and <Link href="/industries/energy-utilities" className="text-brand font-semibold hover:underline">energy</Link> with 24–72h mobilization and 2-year warranty.
-            </p>
-            <p>
-              Explore each <Link href="/projects/manufacturing-plant-upgrade" className="text-brand font-semibold hover:underline">case study</Link> for challenge, scope, and measured result — or <Link href="/quote" className="text-brand font-semibold hover:underline">request a site audit</Link> and get a fixed-price proposal in 24h.
-            </p>
-          </div>
         </div>
       </section>
 
