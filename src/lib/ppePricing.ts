@@ -31,6 +31,8 @@ export const PRICE_MAP: Record<string, number> = {
   "shock-absorbing-lanyard": 4200,
   "self-retracting-lifeline": 9800,
   "vertical-lifeline-rope-grab": 6500,
+  "visitor-shoe-covers": 1350,
+  "pole-climbing-spikes": 6800,
 };
 
 export function getPrice(slug: string) {
