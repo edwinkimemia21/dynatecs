@@ -50,10 +50,11 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
       {/* Hero */}
-      <section className="relative flex min-h-[620px] items-center overflow-hidden text-white lg:min-h-[700px]">
+      <section className="relative flex min-h-[calc(100svh-100px)] items-center overflow-hidden text-white lg:min-h-[calc(100svh-112px)]">
         <div className="absolute inset-0">
           <Image src="/assets/images/fact.jpg" alt="Dynatec engineers keeping a Kenyan production line running" fill className="object-cover" priority fetchPriority="high" />
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-slate-900/85 to-emerald-950/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-slate-950/5" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/50 to-transparent" />
         </div>
         <div className="container relative py-14 sm:py-16 lg:py-20">
           <div className="max-w-3xl">
